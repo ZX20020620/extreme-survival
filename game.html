@@ -15,7 +15,7 @@
     --red:#c8563f; --green:#6fa87a; --blue:#5b8fa8;
   }
   *{box-sizing:border-box}
-  html,body{height:100%}
+  html,body{min-height:100%; height:auto}
   body{
     margin:0; color:var(--txt);
     background:
@@ -66,7 +66,12 @@
     .res .r{padding:6px 9px}
     .ric{width:20px; height:27px}
     .rnum b{font-size:17px}
-    .paper{padding:26px 18px 20px 40px; font-size:14.5px; line-height:31px;
+    .paper.plain{background:#141817; border:1px solid #2c3530; box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .paper.plain .ph{color:var(--amber)}
+  .paper.plain .psub,.paper.plain .rstate{color:#9fb0a6}
+  .paper.plain .rrow{border-color:#243029}
+  .paper.plain .ic{background:#0d100f; border:1px solid #2c3530; border-radius:8px}
+  .paper{padding:26px 18px 20px 40px; font-size:14.5px; line-height:31px;
            background-image:
              linear-gradient(90deg, transparent 0 26px, rgba(178,60,50,.42) 26px 27px, transparent 27px),
              repeating-linear-gradient(180deg, transparent 0 30px, rgba(70,105,140,.17) 30px 31px);}
@@ -123,11 +128,11 @@
 
   /* ---- 选择：方块卡片 ---- */
   .choices{
-    display:grid; gap:10px; margin-top:16px;
+    display:grid; gap:10px; margin-top:14px;
     grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
   }
   .choice{
-    aspect-ratio:1/1; cursor:pointer; font:inherit; color:var(--txt);
+    min-height:74px; cursor:pointer; font:inherit; color:var(--txt);
     display:flex; flex-direction:column; justify-content:center; gap:6px;
     text-align:center; background:var(--cardbg2); border:1px solid var(--border2);
     border-radius:10px; padding:14px 12px; transition:.14s; overflow:hidden;
@@ -140,6 +145,7 @@
     display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden;
   }
   .choice.primary{border-color:var(--gold); background:var(--primarybg)}
+  .choice.primary:disabled{background:#151a17; border-color:var(--line); color:var(--dim)}
   .choice.primary:hover:not(:disabled){border-color:var(--amber)}
   /* 方块里第二行小字（距离/风险/状态）压小一号，避免撑破卡片 */
   .choice .ch + .ch{font-size:11.5px; color:#8a978f; -webkit-line-clamp:2}
@@ -148,7 +154,7 @@
   /* ---- 日志 ---- */
   .logbox{
     margin-top:18px; border-top:1px solid var(--line); padding-top:12px;
-    max-height:236px; overflow-y:auto; scrollbar-width:thin;
+    overflow:visible; scrollbar-width:none;
     font-size:14px;
   }
   .logbox::-webkit-scrollbar{width:6px}
@@ -366,6 +372,65 @@
   .pgo:hover{background:#453f31}
   .pgo:disabled{opacity:.35; cursor:not-allowed}
   .tagline{color:#78897f; font-size:12px}
+
+/* ===== 旧日记本：斑驳、枯黄、有时间痕迹 ===== */
+.paper{position:relative; color:#3b2c19;
+  background-color:#d9c9a2;
+  background-image:
+    radial-gradient(ellipse 60% 42% at 16% 10%, rgba(118,82,34,.22), rgba(118,82,34,0) 70%),
+    radial-gradient(ellipse 46% 30% at 84% 24%, rgba(106,72,28,.18), rgba(106,72,28,0) 70%),
+    radial-gradient(ellipse 56% 36% at 32% 84%, rgba(126,88,38,.20), rgba(126,88,38,0) 70%),
+    radial-gradient(ellipse 40% 26% at 92% 90%, rgba(96,66,26,.16), rgba(96,66,26,0) 70%),
+    radial-gradient(circle at 7% 56%, rgba(86,56,20,.14), transparent 20%),
+    radial-gradient(circle at 64% 41%, rgba(86,56,20,.11), transparent 16%),
+    radial-gradient(circle at 41% 63%, rgba(86,56,20,.09), transparent 12%),
+    radial-gradient(circle at 22% 34%, rgba(120,84,32,.30) 0 6%, rgba(120,84,32,0) 12%),
+    radial-gradient(circle at 73% 61%, rgba(112,76,28,.26) 0 4%, rgba(112,76,28,0) 9%),
+    radial-gradient(circle at 58% 18%, rgba(126,88,34,.22) 0 3%, rgba(126,88,34,0) 7%),
+    radial-gradient(circle at 88% 46%, rgba(104,70,24,.24) 0 5%, rgba(104,70,24,0) 11%),
+    radial-gradient(circle at 46% 88%, rgba(118,82,32,.20) 0 4%, rgba(118,82,32,0) 9%),
+    radial-gradient(circle at 12% 78%, rgba(110,76,30,.22) 0 3%, rgba(110,76,30,0) 8%),
+    radial-gradient(circle at 68% 36%, rgba(120,84,32,0) 0 20%, rgba(120,84,32,.16) 21%, rgba(120,84,32,0) 24%),
+    linear-gradient(90deg, transparent 0 26px, rgba(150,52,42,.34) 26px 27px, transparent 27px),
+    repeating-linear-gradient(180deg, transparent 0 30px, rgba(86,64,30,.13) 30px 31px),
+    linear-gradient(166deg,#e7dab4 0%,#ddcca4 36%,#cfba8e 74%,#c3ac7f 100%);
+  box-shadow:
+    inset 0 0 80px rgba(90,60,20,.34),
+    inset 0 -34px 70px rgba(78,50,16,.20),
+    inset 0 0 2px rgba(60,40,12,.5),
+    0 18px 40px rgba(0,0,0,.55);
+}
+.paper::after{
+  content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.5'/></svg>");
+  background-size:180px 180px; opacity:.22; mix-blend-mode:multiply;
+}
+.paper .ph{color:#6b4a1d; border-color:rgba(107,74,29,.35)}
+.paper .ptext,.paper .dtext,.paper .ptitle{color:#3a2b16}
+.paper .psub{color:#6a5433}
+.paper .tape{filter:sepia(.35) saturate(.8) brightness(.94)}
+
+/* 弹层整页化：开纸的时候只有纸，别的都看不见 */
+#layer.on{background:#070a08; backdrop-filter:none}
+#layer.on .paper-wrap{padding:0; width:100%; height:100%; display:flex; align-items:flex-start; justify-content:center; overflow:auto}
+#layer.on .paper{width:100%; max-width:860px; min-height:100%; margin:0; border-radius:0; background-attachment:local}
+@media(max-width:820px){
+  #layer.on .paper{max-width:none}
+}
+
+/* 纸面：一页看满，不要滚动条，也别占满屏 */
+#layer.on{background:rgba(4,7,5,.88)}
+#layer.on .paper-wrap{padding:5vh 14px; align-items:center; justify-content:center; overflow:visible}
+#layer.on .paper{width:min(92vw,760px); min-height:0; max-height:none; margin:0 auto; border-radius:8px;
+  overflow:hidden; background-attachment:scroll}
+#layer.on .paper *{scrollbar-width:none}
+#layer.on .paper *::-webkit-scrollbar{display:none; width:0; height:0}
+#layer.on .paper .dtext,#layer.on .paper .ptext{overflow-wrap:anywhere}
+@media(max-width:820px){
+  #layer.on .paper-wrap{padding:3vh 10px}
+  #layer.on .paper{width:96vw}
+  #layer.on .paper{padding:22px 14px 16px 30px; font-size:14px; line-height:27px}
+}
 </style>
 </head>
 <body>
@@ -411,15 +476,15 @@ const BAL = {
   startFood: 2,           // 避难所里原有的存货
   startWater: 2,
   tarpWaterPerDay: 1,     // 有防水布时，每天接到的露水
-  eventChance: 0.85,      // 每天触发事件的基础概率
+  eventChance: 0.45,      // 每天触发事件的基础概率（留出安静的日子）
   far: { days:3, people:2, ration:6, food:[6,9], water:[7,10] },
   near:{ days:1, people:1, ration:1, food:[4,6],   water:[3,5]  },
   lootMult: 0.72,         // 远行收获的整体倍率
   rescueNeed: 3,          // 需要几条线索才能在最后被找到
   deadFood: 0.85,         // 少一份食物扣多少健康（比例）
   deadWater: 1.15,
-  pack: 30,               // 背包格数（难度在 DIFFS 的 mod.pack 里加减）
-  scavYield: 1.5,         // 搜刮带回来的东西按这个系数折算（背包有限，单件得更顶用）
+  pack: 28,               // 背包格数（难度在 DIFFS 的 mod.pack 里加减）
+  scavYield: 0.68,         // 搜刮带回来的东西按这个系数折算（背包有限，单件得更顶用）
   earlyWinDay: 13,        // 第几天之后才可能被救走（再早，救援队不会到这片）
 };
 
@@ -503,71 +568,54 @@ function makeMembers(){
     injury:0, hurtPart:'', injuryDays:0
   });
   return [
-    base('dad',  '老周','维修工','成年男性', 9,   3.0, '力气'),
-    base('mom',  '阿岚','护士',  '成年女性', 8,   2.8, '医术'),
-    base('son',  '小宇','高中生','十六岁',   7,   2.4, '机灵'),
-    base('girl', '小雨','小学生','九岁',     5.5, 2.0, '安静'),
+    base('dad',  'Ted','维修工','成年男性', 8.5, 5.0, '力气'),
+    base('mom',  'Dolores','护士',  '成年女性', 8.0, 4.8, '医术'),
+    base('son',  'Timmy','高中生','十六岁',   7.5, 4.6, '机灵'),
+    base('girl', 'Mary Jane','小学生','九岁',     7.0, 4.2, '安静'),
   ];
 }
 
 /* ---------- 所有状态都用文字说，不给数字 ---------- */
 
+function injuryWord(m){
+  if(!m.injury) return '';
+  return ['','受伤','受伤较重','重伤','残废'][m.injury] || '受伤';
+}
+function sickWord(m){ return m.sick ? '生病' : ''; }
+function mindWord(m){
+  if(m.sanity>=70) return '';
+  if(m.sanity>=40) return '低落';
+  if(m.sanity>=25) return '不太对劲';
+  return '疯狂';
+}
+
 function hungerWord(m){
   const d=m.foodDays;
-  if(d>=1.5) return '吃得很饱';
-  if(d>=0.5) return '吃得饱';
-  if(d>=0)   return '肚子刚够';
-  if(d>-1.5) return '有点饿';
-  if(d>-3.5) return '饿';
-  if(d>-6)   return '饿得发慌';
-  return '快饿死了';
+  if(d>=0) return '';
+  if(d>-4) return '饥饿';
+  return '挨饿';
 }
 
 function thirstWord(m){
   const d=m.waterDays;
-  if(d>=1.5) return '喝足了';
-  if(d>=0.5) return '不渴';
-  if(d>=0)   return '嘴有点干';
-  if(d>-0.8) return '渴';
-  if(d>-1.8) return '渴得难受';
-  if(d>-2.8) return '嘴唇裂了';
-  return '快渴死了';
+  if(d>=0) return '';
+  if(d>-2.5) return '干渴';
+  return '脱水';
 }
 
-function mindWord(m){
-  const s=m.sanity;
-  if(s>=85) return '还算镇定';
-  if(s>=70) return '话变少了';
-  if(s>=55) return '经常发呆';
-  if(s>=40) return '一点动静就惊';
-  if(s>=25) return '整夜不睡，盯着墙';
-  if(s>=12) return '在角落里自言自语';
-  return '已经不太认人了';
-}
-
-function injuryWord(m){
-  if(!m.injury) return '';
-  const p=m.hurtPart||'胳膊';
-  if(p==='腿'){
-    return ['','腿上青了一块','一瘸一拐','腿折了，站不起来','少了一条腿'][m.injury];
-  }
-  if(p==='手') return ['','手上划了口子','手肿得握不住东西','手折了','少了一只手'][m.injury];
-  return ['','胳膊上有一道口子','胳膊肿得抬不起来','胳膊折了','少了一只胳膊'][m.injury];
-}
-
-function sickWord(m){
-  if(!m.sick) return '';
-  if(m.sickDays>=3) return '烧得说胡话';
-  if(m.sickDays>=1) return '发着烧';
-  return '有点发热';
-}
-
-/* 把一个人的状态拼成一句话 */
 function describe(m){
-  if(!m.alive) return '已经没了';
-  const out=[injuryWord(m), sickWord(m), hungerWord(m), thirstWord(m), mindWord(m)];
-  const bits=out.filter(Boolean);
-  if((m.exhaust||0)>0) bits.push('刚回来，还没缓过来');
+  if(!m.alive) return '死亡';
+  if(m.mutant) return '变异';
+  const bits=[];
+  if(m.sick && m.injury>0) bits.push('受伤且生病');
+  else if(m.sick) bits.push('生病');
+  else if(m.injury>0) bits.push('受伤');
+  const hw=hungerWord(m); if(hw) bits.push(hw);
+  const tw=thirstWord(m); if(tw) bits.push(tw);
+  if((m.exhaust||0)>0) bits.push('疲劳');
+  if((m.fatigue||0)>=60) bits.push('力竭');
+  if(m.sanity<30) bits.push('疯狂');
+  if(!bits.length) return '正常';
   return bits.join('，');
 }
 
@@ -583,7 +631,7 @@ const NUKE_EVENTS = [
   options:[
     { label:'开门，给点吃的', hint:'食物 -3', ok:()=>G.food>=3,
       eff(){ G.food-=3; G.flags.kind=(G.flags.kind||0)+1; schedule('oldlady',4);
-        return '是个抱着孩子的女人。你数了三份口粮递出去，她说了三遍谢谢，然后往街的另一头走远了。小雨一直看着那个小孩的背影。'; } },
+        return '是个抱着孩子的女人。你数了三份口粮递出去，她说了三遍谢谢，然后往街的另一头走远了。Mary Jane 一直看着那个小孩的背影。'; } },
     { label:'隔着门说：我们这里也什么都没有',
       eff(){ PAll(m=>PMood(m,-7)); return '脚步声慢慢远了。那天晚上谁都没说话，灯也没开。'; } },
     { label:'把柜子推过去顶死门',
@@ -594,11 +642,11 @@ const NUKE_EVENTS = [
 {
   id:'fever', weight:3, once:true, minDay:3,
   title:'半夜的烧',
-  text:'小宇的额头烫得吓人。他一直在说胡话，说的是学校里的事。',
+  text:'Timmy 的额头烫得吓人。他一直在说胡话，说的是学校里的事。',
   options:[
     { label:'用抗生素', hint:'消耗：抗生素', ok:()=>PHas('pills'),
       eff(){ PUse('pills'); const s=mem('son'); PHeal(s,15);
-        return '药片很难咽，但他咽下去了。后半夜体温退下来。阿岚守到天亮，手一直放在他脖子上。'; } },
+        return '药片很难咽，但他咽下去了。后半夜体温退下来。Dolores 守到天亮，手一直放在他脖子上。'; } },
     { label:'只用湿毛巾物理降温', ok:()=>G.water>=1,
       eff(){ G.water-=1; const s=mem('son'); PHurt(s,20); PMood(s,-10); PAll(m=>PMood(m,-4));
         return '你一遍一遍擦他的脖子和腋下。天快亮的时候烧退了一点，但他人整个瘦了一圈。'; } },
@@ -614,7 +662,7 @@ const NUKE_EVENTS = [
   options:[
     { label:'用防水布堵住', hint:'消耗：防水布', ok:()=>PHas('tarp'),
       eff(){ PUse('tarp'); PAll(m=>PMood(m,8));
-        return '你把防水布钉在房梁上，下面摆了盆。滴水声停了。阿岚说这是她这半个月听过最好听的声音——安静。'; } },
+        return '你把防水布钉在房梁上，下面摆了盆。滴水声停了。Dolores 说这是她这半个月听过最好听的声音——安静。'; } },
     { label:'拿盆接，忍一忍',
       eff(){ PAll(m=>PMood(m,-5)); G.flags.damp=(G.flags.damp||0)+1;
         return '盆满了要倒，一个晚上要倒四次。谁都没睡好。第二天有人开始咳嗽。'; } },
@@ -695,7 +743,7 @@ const NUKE_EVENTS = [
 {
   id:'bear', weight:2, once:true, minDay:3,
   title:'她抱着膝盖坐着',
-  text:'小雨已经一天没说话了。她坐在角落，抱着膝盖，眼睛看着墙上的一块锈。',
+  text:'Mary Jane 已经一天没说话了。她坐在角落，抱着膝盖，眼睛看着墙上的一块锈。',
   options:[
     { label:'把玩偶给她', hint:'需要：旧玩偶', ok:()=>PHas('bear'),
       eff(){ const g=mem('girl'); PMood(g,30); PAll(m=>PMood(m,6));
@@ -703,9 +751,9 @@ const NUKE_EVENTS = [
     { label:'陪她坐一会儿',
       eff(){ const g=mem('girl'); PMood(g,12); PMood(mem('dad'),4);
         return '你什么也没说，就在她旁边坐下。过了一会儿，她把头靠在了你的胳膊上。'; } },
-    { label:'让阿岚去哄她',
+    { label:'让 Dolores  去哄她',
       eff(){ const g=mem('girl'); const mo=mem('mom'); PMood(g,10); PMood(mo,-6);
-        return '阿岚抱着她哼了一首很老的歌。哼到一半自己也停了，因为她想不起来后面怎么唱。'; } },
+        return 'Dolores 抱着她哼了一首很老的歌。哼到一半自己也停了，因为她想不起来后面怎么唱。'; } },
   ]
 },
 {
@@ -728,7 +776,7 @@ const NUKE_EVENTS = [
       eff(){ G.members.push({ id:'guest', name:'老陈', role:'陌生人 · 修理工', health:60, sanity:60, alive:true, away:false, skill:'手艺' });
         G.food=Math.max(0,G.food-2);
         schedule('chenfix',2);
-        return '他扶着门框进来，坐下了就没再动。他说他以前是修水管的。阿岚给他换了腿上的布，没说话。'; } },
+        return '他扶着门框进来，坐下了就没再动。他说他以前是修水管的。Dolores 给他换了腿上的布，没说话。'; } },
     { label:'给他一瓶水，让他走',
       ok:()=>G.water>=1,
       eff(){ G.water-=1; PAll(m=>PMood(m,4)); return '他接过水，说了声谢，扶着墙往上走了。你看着他走，一直到看不见。'; } },
@@ -784,7 +832,7 @@ const NUKE_EVENTS = [
       eff(){ if(Math.random()<0.15){ G.rescue=Math.min(5,G.rescue+1); return '铁门被你拍得砰响。远处似乎停了一下。'; }
         PAll(m=>PMood(m,-12)); PAll(m=>PHurt(m,4)); return '你拍到手掌肿起来，喊到嗓子出血。轰鸣声消失了。'; } },
     { label:'捂住孩子的耳朵，等它过去',
-      eff(){ PAll(m=>PMood(m,3)); return '小雨把脸埋在你怀里。飞机声过去了，像什么都没发生过。'; } },
+      eff(){ PAll(m=>PMood(m,3)); return 'Mary Jane 把脸埋在你怀里。飞机声过去了，像什么都没发生过。'; } },
   ]
 },
 {
@@ -812,7 +860,7 @@ const NUKE_EVENTS = [
 {
   id:'cough', weight:2, once:false, minDay:7,
   title:'咳嗽',
-  text:'阿岚咳了一夜。第二天早上，她说不碍事，但说话的时候要先吸一口气。',
+  text:'Dolores 咳了一夜。第二天早上，她说不碍事，但说话的时候要先吸一口气。',
   options:[
     { label:'用医药箱', hint:'需要：医药箱', ok:()=>PHas('medkit'),
       eff(){ PUse('medkit'); const mo=mem('mom'); PHeal(mo,25); PAll(m=>PMood(m,5));
@@ -828,10 +876,10 @@ const NUKE_EVENTS = [
 {
   id:'photo', weight:2, once:true, minDay:8,
   title:'相册',
-  text:'小雨翻出一本相册。里面有一张是去年夏天，四个人在海边，都晒得很黑。',
+  text:'Mary Jane 翻出一本相册。里面有一张是去年夏天，四个人在海边，都晒得很黑。',
   options:[
     { label:'一起看', hint:'需要：相册', ok:()=>PHas('photo'),
-      eff(){ PAll(m=>PMood(m,14)); return '你们一张一张地翻。小宇说他记得那天的冰淇淋味道。阿岚说她记得的是停车费很贵。'; } },
+      eff(){ PAll(m=>PMood(m,14)); return '你们一张一张地翻。Timmy 说他记得那天的冰淇淋味道。Dolores 说她记得的是停车费很贵。'; } },
     { label:'把相册收起来', eff(){ PAll(m=>PMood(m,-3)); return '你把它放回箱子最底下。现在看这些还太早。'; } },
   ]
 },
@@ -845,7 +893,7 @@ const NUKE_EVENTS = [
   options:[
     { label:'开门',
       eff(){ G.inv.pills=(G.inv.pills||0)+1; G.water+=2; PAll(m=>PMood(m,12));
-        return '她没带孩子。递进来一个纸袋：半盒退烧药，两瓶水。她说楼上还有一户活着的人，是她儿子。她说了句什么你没听清，人就走了。'; } },
+        return '她没带孩子。递进来一个纸袋：半盒退烧药，两瓶水。她说楼上还有一户活着的人，是她 Timmy 。她说了句什么你没听清，人就走了。'; } },
     { label:'不开，隔着门听',
       eff(){ PAll(m=>PMood(m,-7));
         return '她在门外站了很久。后来东西被从门缝底下推了进来：一板药。脚步声走远了，你才敢弯腰去捡。'; } },
@@ -868,7 +916,7 @@ const NUKE_EVENTS = [
   id:'ghost', chainOnly:true, weight:1,
   title:'沙发上的那个人',
   cond:()=>{ const s=mem('son'); return s && s.alive; },
-  text:'小宇半夜坐起来，说对面那间屋子里有人坐着，一直坐着。他说得很平静，平静得让人后背发凉。',
+  text:'Timmy 半夜坐起来，说对面那间屋子里有人坐着，一直坐着。他说得很平静，平静得让人后背发凉。',
   options:[
     { label:'陪他坐着，直到他睡着',
       eff(){ PMood(mem('son'),18); PMood(mem('dad'),-8);
@@ -876,9 +924,9 @@ const NUKE_EVENTS = [
     { label:'告诉他那是假的',
       eff(){ PMood(mem('son'),-12); PAll(m=>PMood(m,-3));
         return '他说好。然后翻过去，脸对着墙。第二天他没再提，也没怎么看你的眼睛。'; } },
-    { label:'把沙发的事讲给阿岚听',
+    { label:'把沙发的事讲给 Dolores  听',
       eff(){ PMood(mem('mom'),6); PMood(mem('dad'),6);
-        return '阿岚听完，说她那天也看见了。两个人对这个了一下细节，都对上了。然后谁都不说话了。'; } },
+        return 'Dolores 听完，说她那天也看见了。两个人对这个了一下细节，都对上了。然后谁都不说话了。'; } },
   ]
 },
 {
@@ -1199,7 +1247,7 @@ const ITEM_ICON = {
 function itemIcon(id){ return ITEM_ICON[id] || '📦'; }
 /* 每个灾种一个记号 */
 const SCEN_ICON = {
-  nuke:'☢️', cold:'❄️', virus:'🦠', zombie:'🧟', flood:'🌊', siege:'🪖', heat:'🌡️'
+  nuke:'☢️', cold:'❄️', virus:'🦠', zombie:'🧟', flood:'🌊', heat:'🌡️'
 };
 function scenIcon(id){ return SCEN_ICON[id] || ''; }
 const SCENARIOS = {};
@@ -1262,7 +1310,7 @@ intro:'铁门在你身后合上。门轴的声音很长，像一声叹气。',
   endings:{
     win4:[
       '铁门被从外面撬开的时候，光一下子涌进来，刺得人睁不开眼。',
-      '小雨把脸埋进膝盖里，说太亮了。小宇先探出头，然后回头喊了一声。',
+      'Mary Jane 把脸埋进膝盖里，说太亮了。Timmy 先探出头，然后回头喊了一声。',
       '四个人，一个都没少。'
     ],
     winSome:[
@@ -1327,7 +1375,6 @@ SCENARIOS.cold = {
       loot:{ food:[2,4], water:[1,3] }, items:[{ id:'rope', p:0.7 },{ id:'tape', p:0.6 }] },
   ],
   items:{
-    padlock:{ name:'挂锁', time:1, desc:'一把老式挂锁，钥匙还在。' },
     water:{ name:'雪水', time:2, yield:{water:3}, desc:'化了半桶雪，底下有松针。' },
     canned:{ name:'罐头', time:2, yield:{food:3}, desc:'冻成硬块，得用刀撬。' },
     potato:{ name:'土豆', time:2, yield:{food:3}, desc:'一整袋，冻得发甜。' },
@@ -1337,7 +1384,6 @@ SCENARIOS.cold = {
     kerosene:{ name:'煤油', time:3, desc:'半桶。桶身冰得粘手。' },
     blanket:{ name:'棉被', time:2, desc:'三条，压在一起抱不动。' },
     coat:{ name:'羽绒服', time:2, desc:'别人的尺码，但很新。' },
-    stove:{ name:'铁炉子', time:4, desc:'铸铁的。没有它，这屋子就是个冰窖。' },
     salve:{ name:'冻伤膏', time:1, desc:'一小管，挤出来是黄的。' },
     matches:{ name:'火柴', time:1, desc:'一盒，受潮了两根。' },
     candle:{ name:'蜡烛', time:1, desc:'五根。点着的时候屋子里会有影子。' },
@@ -1451,7 +1497,7 @@ intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。'
       ] },
     { id:'c_frost', weight:2, once:true, minDay:4,
       title:'手指发白',
-      text:'小宇的手指白得像蜡，摸上去没有温度，也没有感觉。',
+      text:'Timmy 的手指白得像蜡，摸上去没有温度，也没有感觉。',
       options:[
         { label:'用冻伤膏，慢慢回温', hint:'需要：冻伤膏', ok:()=>PHas('salve'),
           eff(){ PUse('salve'); const s=mem('son'); PHeal(s,25); PMood(s,10);
@@ -1561,7 +1607,7 @@ intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。'
       text:'天上一整条绿色的带子，慢慢地流动，像水。',
       options:[
         { label:'叫醒所有人来看', eff(){ PAll(m=>PMood(m,18));
-            return '__P__挤在结成霜的窗户前，谁都没说话。小雨说像糖。小宇说像她不对。他们为这个吵了五分钟。'; } },
+            return '__P__挤在结成霜的窗户前，谁都没说话。Mary Jane 说像糖。Timmy 说像她不对。他们为这个吵了五分钟。'; } },
         { label:'自己看一会儿', eff(){ PMood(mem('dad'),10);
             return '你靠在窗框上看了很久。冷得受不了的时候，才回炉子边去。'; } },
       ] },
@@ -1634,7 +1680,6 @@ SCENARIOS.virus = {
       loot:{ food:[8,14], water:[4,8] }, items:[{ id:'sanitizer', p:0.5 },{ id:'thermo', p:0.6 }] },
   ],
   items:{
-    padlock:{ name:'挂锁', time:1, desc:'一把老式挂锁，钥匙还在。' },
     water:{ name:'桶装水', time:2, yield:{water:4}, desc:'饮水机上的那种。' },
     canned:{ name:'罐头', time:2, yield:{food:3}, desc:'保质期还有两年。' },
     rice:{ name:'大米', time:3, yield:{food:5}, desc:'十斤装，还能煮很久。' },
@@ -1778,7 +1823,7 @@ intro:'你把门反锁，又用胶带把门缝贴了一遍。楼下的大喇叭�
       text:'楼下停了两辆车，白色的。几个人穿着防护服，一栋一栋地往上搬东西。',
       options:[
         { label:'盯着看', eff(){ PAll(m=>PMood(m,-14));
-            return '他们抬下来三个袋子。第三个很小。小雨问那是什么，你说不知道。'; } },
+            return '他们抬下来三个袋子。第三个很小。Mary Jane 问那是什么，你说不知道。'; } },
         { label:'把所有人叫到里屋，别看', eff(){ PAll(m=>PMood(m,-4)); return '你们在里屋坐着，听着楼下的推车轮子滚过去。'; } },
       ] },
     { id:'v_seal', weight:2, once:true, minDay:3,
@@ -1812,7 +1857,7 @@ intro:'你把门反锁，又用胶带把门缝贴了一遍。楼下的大喇叭�
       text:'城市另一头的烟囱开始冒烟了，一天比一天高，白天晚上都不断。',
       options:[
         { label:'关窗，别闻', eff(){ addMeter(1); PAll(m=>PMood(m,-6));
-            return '窗户关死了，屋里闷。小雨一直问那是什么味道，你说不知道。'; } },
+            return '窗户关死了，屋里闷。Mary Jane 一直问那是什么味道，你说不知道。'; } },
         { label:'打开收音机找说法', hint:'需要：收音机', ok:()=>PHas('radio'),
           eff(){ G.rescue=Math.min(5,G.rescue+1); PAll(m=>PMood(m,-8));
             return '广播说那是正规处理，让市民不要恐慌。你听完，把音量调小，又听了一遍。救援+1。'; } },
@@ -1822,7 +1867,7 @@ intro:'你把门反锁，又用胶带把门缝贴了一遍。楼下的大喇叭�
       text:'小区门口发过自测盒，一人一个。你们手里只有一个。',
       options:[
         { label:'先给孩子测', eff(){ PAll(m=>PMood(m,4)); const g=mem('girl'); if(g) PMood(g,4);
-            return '一道杠。小雨看不懂，问那个是好的还是坏的。阿岚说好的。'; } },
+            return '一道杠。Mary Jane 看不懂，问那个是好的还是坏的。Dolores 说好的。'; } },
         { label:'先给自己测', eff(){ PAll(m=>PMood(m,-6));
             return '一道杠。你盯着那个杠看了很久，然后把它扔进了垃圾桶最底下。'; } },
       ] },
@@ -1929,7 +1974,6 @@ SCENARIOS.zombie = {
       loot:{ food:[9,15], water:[3,6] }, items:[{ id:'rope', p:0.5 }] },
   ],
   items:{
-    padlock:{ name:'挂锁', time:1, desc:'一把老式挂锁，钥匙还在。' },
     water:{ name:'瓶装水', time:2, yield:{water:4}, desc:'一整件，二十四瓶。' },
     canned:{ name:'午餐肉', time:2, yield:{food:3}, desc:'货架上最好的一种。' },
     jerky:{ name:'肉干', time:1, yield:{food:2}, desc:'咸得齁人，但顶饿。' },
@@ -1964,7 +2008,7 @@ SCENARIOS.zombie = {
       pool:['meat','water','canned'] },
   ],
   fun:['cards','beer'],
-  meter:{ name:'动静', start:0, max:5, drift:0, warn:3, dir:'high' },
+  meter:{ name:'动静', start:-1, max:5, drift:0, warn:3, dir:'high' },
   onMeter(){
     const armed = PHas('bat')||PHas('crowbar')||PHas('extinguisher');
     if(armed || G.fort>=2){
@@ -2024,7 +2068,7 @@ intro:'卷帘门到底的那一声，比你们想象中响得多。外面安静�
             return '过了不知道多久，声音才彻底消失。你的膝盖抖得站不起来。'; } },
         { label:'挪到最里面，捂住孩子的嘴',
           eff(){ PAll(m=>PMood(m,-4)); const g=mem('girl'); if(g) PMood(g,-6);
-            return '小雨的手在你手心里挣了两下，然后不动了。它过去之后，她很久都不肯看你。'; } },
+            return 'Mary Jane 的手在你手心里挣了两下，然后不动了。它过去之后，她很久都不肯看你。'; } },
       ] },
     { id:'z_knock', weight:3, once:true, minDay:3,
       title:'有人在敲门',
@@ -2146,7 +2190,7 @@ intro:'卷帘门到底的那一声，比你们想象中响得多。外面安静�
       text:'她把那个一直抱着的药箱打开了，里面是纱布、碘伏和半盒抗生素。她说她妹妹已经找到了，用不上了。',
       options:[
         { label:'收下', eff(){ G.inv.firstaid=(G.inv.firstaid||0)+1; G.inv.bandage=(G.inv.bandage||0)+1; PAll(m=>PMood(m,10));
-            return '她还教了阿岚怎么缝合。两个人蹲在货架后面说了很久的话。'; } },
+            return '她还教了 Dolores  怎么缝合。两个人蹲在货架后面说了很久的话。'; } },
         { label:'让她自己留着', eff(){ PAll(m=>PMood(m,6)); G.members.forEach(m=>{ if(m.id==='survivor') PMood(m,10); });
             return '她愣了一下，说好。那天晚上她把自己的那份吃的分了一半给孩子。'; } },
       ] },
@@ -2236,7 +2280,6 @@ SCENARIOS.flood = {
       loot:{ food:[8,14], water:[3,6] }, items:[{ id:'raft', p:0.5 }] },
   ],
   items:{
-    padlock:{ name:'挂锁', time:1, desc:'一把老式挂锁，钥匙还在。' },
     water:{ name:'桶装水', time:2, yield:{water:4}, desc:'还没开封。现在比什么都重。' },
     canned:{ name:'罐头', time:2, yield:{food:3}, desc:'泡过水，标签烂了。' },
     biscuit:{ name:'饼干', time:1, yield:{food:2}, desc:'还剩半包，软的。' },
@@ -2404,7 +2447,7 @@ intro:'水已经从一楼漫上来了。你们把能搬的都搬到了二楼，�
       text:'一条狗在水里游，方向是你们这栋楼。它游得很慢，头一直露在水面上。',
       options:[
         { label:'拿绳子把它拉上来', eff(){ G.members.forEach(m=>PMood(m,8)); G.food=Math.max(0,G.food-1);
-            return '它抖了一地的水，然后趴下来，把头放在小雨脚上。它不叫，一整天都不叫。'; } },
+            return '它抖了一地的水，然后趴下来，把头放在 Mary Jane  脚上。它不叫，一整天都不叫。'; } },
         { label:'看着它游过去', eff(){ PAll(m=>PMood(m,-8)); return '它游到一半就不动了，然后慢慢漂远。'; } },
       ] },
     { id:'f_tide', weight:2, once:false, minDay:6,
@@ -2460,276 +2503,7 @@ intro:'水已经从一楼漫上来了。你们把能搬的都搬到了二楼，�
   }
 };
 
-/* ---------- 场景六：围城 ---------- */
-SCENARIOS.siege = {
-  id:'siege', name:'围城', title:'围城', sub:'CITY OF GLASS',
-  tag:'外面在打仗',
-  brief:'城市被围了两个月，面包断了，水电断了。枪声在夜里最密。你们住在地铁站的设备间——离地面十二米，也离逃生的出口十二米。',
-  shelter:'设备间',
-  arc:{ item:'shovel', title:'炮击之后', act:'拿铁锹把塌方挖开',
-    text:'一整夜。天亮的时候，出口那一截塌了，土和砖堵住了半条隧道。',
-    fail:'你们用手扒了一整天，扒到指甲翻起来。隧道只挖开一个狗洞。',
-    ok:'挖了六个钟头，能过人。空气又通了。' },
-  shelters:[
-    { id:'s_equip', name:'地铁设备间', tag:'四通八达', x:4, y:5, fort:2,
-      desc:'离五号出口和配给站都近。但地铁站是搜索队最先翻的地方。' },
-    { id:'s_bunker', name:'人防洞', tag:'隐蔽', x:8, y:6, fort:3,
-      desc:'离军营近，铁门厚，没人知道这里。代价是去任何补给点都要穿过好几个街区。' },
-  ],
-  places:[
-    { x:4, y:6, id:'s_exit5', name:'五号出口', tag:'地面', days:[1,1], risk:0.30,
-      desc:'楼梯上去就是街面。听着安静，但安静在这时候不是好词。',
-      loot:{ food:[1,3], water:[1,3] }, items:[{ id:'map', p:0.4 }] },
-    { x:5, y:3, id:'s_street', name:'地面街区', tag:'食物', days:[2,3], risk:0.46,
-      desc:'整条街都烧过。有几家店的卷帘门还是好的。',
-      loot:{ food:[2,5], water:[2,4] }, items:[{ id:'candle', p:0.5 }] },
-    { x:3, y:2, id:'s_ration', name:'配给站', tag:'补给', days:[2,4], risk:0.40,
-      desc:'广播里念过这个地方。排队的人会很多，也可能没有队伍了。',
-      loot:{ food:[6,11], water:[3,5] }, items:[{ id:'ration', p:0.5 }] },
-    { x:8, y:7, id:'s_barracks', name:'废弃军营', tag:'装备', days:[3,5], risk:0.50,
-      desc:'门口没有岗哨。里面被翻过，但翻得不彻底。',
-      loot:{ food:[4,8], water:[3,5] }, items:[{ id:'shovel', p:0.5 },{ id:'tourniquet', p:0.5 },{ id:'iodine', p:0.5 }] },
-    { x:2, y:8, id:'s_tunnel', name:'穿过隧道', tag:'未知', days:[3,4], risk:0.34,
-      desc:'往另一个方向走。隧道尽头是什么，地图上没有标。',
-      loot:{ food:[5,9], water:[2,5] }, items:[{ id:'radio', p:0.4 }] },
-  ],
-  items:{
-    padlock:{ name:'挂锁', time:1, desc:'一把老式挂锁，钥匙还在。' },
-    water:{ name:'水壶', time:1, yield:{water:3}, desc:'军用的，铝制，磕得全是坑。' },
-    ration:{ name:'军粮', time:2, yield:{food:4}, desc:'压缩的，一块能顶一天。' },
-    canned:{ name:'罐头', time:2, yield:{food:3}, desc:'标签是外文，看不懂。' },
-    bread:{ name:'硬面包', time:1, yield:{food:2}, desc:'硬得像砖，得泡水。' },
-    candle:{ name:'蜡烛', time:1, desc:'一包。停电之后，光就是钱。' },
-    battery:{ name:'电池', time:1, desc:'一堆，从玩具里拆的。' },
-    bandage:{ name:'绷带', time:1, desc:'卷得整整齐齐。' },
-    tourniquet:{ name:'止血带', time:2, desc:'一条橡皮管。会用的人不多。' },
-    iodine:{ name:'碘片', time:1, desc:'一小瓶。防辐射，也消毒。' },
-    shovel:{ name:'铁锹', time:3, desc:'工兵铲，能挖能砍。' },
-    crowbar:{ name:'撬棍', time:3, desc:'地铁站里到处都是这种铁家伙。' },
-    map:{ name:'地铁图', time:2, desc:'这一段的隧道走向，标得很清楚。' },
-    radio:{ name:'收音机', time:3, desc:'还能收到军方的频道。' },
-    lighter:{ name:'打火机', time:1, desc:'煤油的。' },
-    blanket:{ name:'毯子', time:2, desc:'军绿，有股霉味。' },
-    tape:{ name:'胶带', time:1, desc:'封箱用的。' },
-    rope:{ name:'电缆绳', time:2, desc:'从配电箱里拆的，很结实。' },
-    cards:{ name:'扑克牌', time:1, desc:'四个人正好。' },
-    book:{ name:'旧书', time:1, desc:'读了二十遍。' },
-  },
-  rooms:[
-    { id:'s_room', name:'值夜室', flavor:'一张铁床，一个铁皮柜。墙上有上一班人留下的排班表。',
-      pool:['blanket','candle','cards','book','battery','map'] },
-    { id:'s_store', name:'工具间', flavor:'扳手、电缆、几桶机油。这里的东西都能拿来当武器。',
-      pool:['shovel','crowbar','tape','map','battery','blanket'] },
-    { id:'s_kitchen', name:'伙食间', flavor:'柜子是空的。角落里有个箱子，还没被撬开。',
-      pool:['ration','canned','bread','water','lighter','battery'] },
-    { id:'s_med', name:'医务角', flavor:'一张桌子，几卷纱布。墙上的红十字掉了一半。',
-      pool:['bandage','tourniquet','iodine','book','candle','water'] },
-    { id:'s_tunnel', name:'隧道口', flavor:'铁栅栏锁着。外面是黑的，偶尔有风。',
-      pool:['radio','map','crowbar','rope','candle','ration'] },
-  ],
-  fun:['cards','book'],
-  meter:{ name:'暴露度', start:0, max:5, drift:0, warn:3, dir:'high' },
-  onMeter(){
-    if(PHas('shovel')||PHas('crowbar')){
-      G.fort=Math.max(0,G.fort-1);
-      PAll(m=>PHurt(m,5)); PAll(m=>PMood(m,-8));
-      say('有人在上面搜地铁站，手电的光从格栅上扫过去。你们握着铁锹贴在墙边，一动不动。','warn');
-    } else {
-      G.food=Math.max(0,G.food-4);
-      PAll(m=>PHurt(m,12));
-      say('一队人下来搜了。他们把箱子全撬开，把能拿的都拿走了。有人用枪托砸了墙。','warn');
-    }
-  },
-  onDay(G){
-    G.water+=1;   // 消防管道还有点水
-  },
-  onGoOut(){
-    addMeter(2);
-    say('铁栅栏推开的时候，声音在隧道里滚了很久。','dim');
-  },
-  act:{
-    label:'熄灯，压住声音',
-    hint:'暴露度 -2；没有毯子胶带也要 -1',
-    ok:()=>true,
-    run(){
-      if(PHas('blanket')||PHas('tape')){
-        const id=PHas('tape')?'tape':'blanket';
-        PUse(id); addMeter(-2); PAll(m=>PMood(m,4));
-        say('你们把'+ITEMS[id].name+'塞进门缝，熄灭所有的火，连呼吸都放轻。','ok');
-      } else {
-        addMeter(-1); PAll(m=>PMood(m,2));
-        say('没有东西可以塞门缝了。你们只好把蜡烛全吹灭，在黑暗里坐着。','text');
-      }
-    }
-  },
-  weather:[
-   { id:'blackout', name:'停电', tag:'能出门', out:1, w:2, risk:0.75, text:'整片都黑了。正好摸黑走，谁也看不见谁。' },
-   { id:'lull',   name:'停火', tag:'能出门', out:1,   w:4, text:'今天没有炮声。这种安静反而让人更不敢出门。' },
-   { id:'patrol', name:'巡逻', tag:'少出门', out:0.5, w:3, risk:1.20, extraP:0.25,
-     text:'街上有巡逻队，手电一晃一晃地过去。被照到就得站住，站住就得被带走。' },
-   { id:'shell',  name:'炮击', tag:'别出门', out:0,   w:2, risk:1.40, extraP:0.4, meter:1,
-     text:'东边一直在响，玻璃跟着震，灰尘从天花板往下掉。' },
- ],
-intro:'铁栅栏从里面锁上。上面传来的声音经过十二米的水泥，变得又闷又远。',
-  firstNight:'__P__挤在值夜室。没有人脱鞋。',
-  goal:'等到停火，或者等到一支援军。',
-  win:{ text:'线索齐了，还要把暴露度压到 2 以下——接应的人得敢进这条街', extra:()=>G.meter<=2,
-    line:'停火的间隙，一辆涂白漆的车停在楼下，车灯闪了三下。' },
-  events:[
-    { id:'s_patrol', weight:3, once:true, minDay:2,
-      title:'巡逻队',
-      text:'铁栅栏外面有人走过，靴子，很整齐。有人在用听不懂的话喊口令。',
-      options:[
-        { label:'全部趴下，别动', eff(){ PAll(m=>PMood(m,-8));
-            return '脚步声在格栅前停了一会儿，然后继续走。你数着，一共九个人。'; } },
-        { label:'把灯和火全灭了', eff(){ addMeter(-1); PAll(m=>PMood(m,-4));
-            return '黑暗里什么都看不见。你们听着那串脚步走远，才敢呼吸。'; } },
-      ] },
-    { id:'s_shell', weight:3, once:false, minDay:3,
-      title:'炮击',
-      text:'上面的地面被炸了一下。整个隧道抖了一下，灰从顶上掉下来。',
-      options:[
-        { label:'贴到承重墙根', eff(){ PAll(m=>PHurt(m,5)); addMeter(1);
-            return '又是一下，近得多。灯灭了。有人的耳朵一直在响。'; } },
-        { label:'往更深的隧道跑', eff(){ PAll(m=>PHurt(m,8)); PAll(m=>PMood(m,-10)); G.food=Math.max(0,G.food-2);
-            return '你们摸着墙往里跑，跑丢了一箱吃的。最深处的水到脚踝，冷得厉害。'; } },
-      ] },
-    { id:'s_wounded', weight:2, once:true, minDay:4,
-      title:'有人受伤爬进来',
-      text:'格栅外面有个人，一只手按着肚子，血从指缝里出来。他说他是平民。',
-      options:[
-        { label:'开门，用绷带止血', hint:'需要：绷带', ok:()=>PHas('bandage'),
-          eff(){ PUse('bandage'); PAll(m=>PMood(m,8)); addMeter(1);
-            return '血止住了，但他一夜没睡，一直在说梦话，说的是一个女孩的名字。'; } },
-        { label:'隔着格栅给他水和毛巾', eff(){ G.water=Math.max(0,G.water-1); PAll(m=>PMood(m,-6));
-            return '他接了水，说了句谢谢，然后靠着墙坐下。天亮之前就没动静了。'; } },
-        { label:'不理，锁死格栅', eff(){ PAll(m=>PMood(m,-14));
-            return '他敲了很久，声音越来越轻。你们都听见了。谁也没动。'; } },
-      ] },
-    { id:'s_desert', weight:2, once:true, minDay:5,
-      title:'逃兵',
-      text:'一个穿军装的人蹲在格栅外面，把枪放在地上。他说他不打了，想跟你们一起走。',
-      options:[
-        { label:'收下他的枪，让他进来',
-          eff(){ G.fort+=2; G.members.push({ id:'deserter', name:'老赵', role:'逃兵 · 工兵', health:75, sanity:55, alive:true, away:false, skill:'手艺' });
-            G.food=Math.max(0,G.food-2);
-            return '他把枪拆了，说这东西在这里没用，会招人来。然后他开始补墙上的裂缝，什么都会修。'; } },
-        { label:'让他留下枪，人走', eff(){ G.fort+=1; PAll(m=>PMood(m,-4));
-            return '他把枪放在格栅边上就走了。那把枪你们没用过，但它在，就踏实一点。'; } },
-      ] },
-    { id:'s_tunnel', weight:2, once:true, minDay:5,
-      title:'隧道尽头有风',
-      text:'往里走了很久，风从一个不该有风的地方进来。那里有一堵砖墙，墙后面是空的。',
-      options:[
-        { label:'挖开它', hint:'需要：铁锹', ok:()=>PHas('shovel'),
-          eff(){ G.rescue=Math.min(5,G.rescue+1); G.fort+=1; PAll(m=>PMood(m,12));
-            return '挖了六个钟头，砖墙塌了，后面是一条废弃的排水管。它通向地面。救援+1，你们有了第二条出口。'; } },
-        { label:'先记下位置，不动它',
-          eff(){ PAll(m=>PMood(m,4)); return '你在墙上用粉笔做了个记号。以后也许用得上。'; } },
-      ] },
-    { id:'s_ration', weight:2, once:true, minDay:6,
-      title:'配给点',
-      text:'收音机里说，三号出口在发配给，一个人一份。要带证件。',
-      options:[
-        { label:'带着证件去排队', eff(){ G.food+=8; addMeter(2); PAll(m=>PMood(m,-6));
-            return '队伍很长，没人说话。轮到你的时候，发东西的人看了一眼证件，扔过来一包。你们__P__，拿到了三份。'; } },
-        { label:'不去，太危险', eff(){ PAll(m=>PMood(m,-5)); return '你们听着广播里的通知重复了四遍，然后停了。'; } },
-      ] },
-    { id:'s_drone', weight:2, once:true, minDay:7,
-      title:'无人机',
-      text:'一个小小的东西贴着天花板飞过去，带着灯。它停了，转过来对着你们。',
-      options:[
-        { label:'把灯全灭，等它走', eff(){ addMeter(1); PAll(m=>PMood(m,-9));
-            return '它悬停了很久，然后飞走了。你们不知道它看见了什么。'; } },
-        { label:'对着它挥手', eff(){ if(Math.random()<0.5){ G.rescue=Math.min(5,G.rescue+1); PAll(m=>PMood(m,12));
-              return '它下降了一点，绕着你们转了一圈，然后往上飞走了。第二天，上面的广播换了内容。救援+1。'; }
-            addMeter(2); PAll(m=>PMood(m,-6)); return '它飞走了。一个钟头之后，有人在上面敲格栅。'; } },
-      ] },
-    { id:'s_smoke', weight:2, once:true, minDay:4,
-      title:'烟从隧道里过来',
-      text:'不知道上面哪里烧了，烟顺着通风口下来，一层一层地积。',
-      options:[
-        { label:'用湿布封通风口', eff(){ addMeter(-1); G.fort+=1; PAll(m=>PHurt(m,3));
-            return '你们踩着梯子爬上去，用湿透的毯子把通风口塞死。烟小了，但空气也闷了。'; } },
-        { label:'往下风方向的隧道撤', eff(){ PAll(m=>PMood(m,-10)); G.food=Math.max(0,G.food-2);
-            return '扔下了几箱东西，往深处走。那一夜谁都没有睡。'; } },
-      ] },
-    { id:'s_child', weight:3, once:false, minDay:3,
-      title:'孩子发烧',
-      text:'小宇的额头烫。在这种地方发烧，是最坏的消息。',
-      options:[
-        { label:'用碘片和绷带顶一顶', hint:'需要：碘片', ok:()=>PHas('iodine'),
-          eff(){ PUse('iodine'); const s=mem('son'); PHeal(s,20); PMood(s,6);
-            return '你把碘片掰了一半给他，剩下的擦在伤口上。他的烧退下去一些，但人很虚。'; } },
-        { label:'把所有的水都给他喝', ok:()=>G.water>=3,
-          eff(){ G.water-=3; const s=mem('son'); PHeal(s,12);
-            return '水一勺一勺地喂。第二天他退烧了，但水缸见底了。'; } },
-        { label:'只能熬着', eff(){ const s=mem('son'); PHurt(s,20); PAll(m=>PMood(m,-8));
-            return '你们轮流摸他的额头。那一夜特别长。'; } },
-      ] },
-    { id:'s_wall', weight:2, once:true, minDay:5,
-      title:'墙上有裂缝',
-      text:'设备间的承重墙裂了一道缝，能看见里面是空的。炮击那天开始的。',
-      options:[
-        { label:'用胶带和铁皮封住', hint:'需要：胶带', ok:()=>PHas('tape'),
-          eff(){ PUse('tape'); G.fort+=2; PAll(m=>PMood(m,4));
-            return '你们把铁皮贴在裂缝上，又用胶带缠了三圈。它撑住了。'; } },
-        { label:'拿柜子顶住，别管了', eff(){ G.fort+=1; PAll(m=>PMood(m,-4));
-            return '柜子顶上去，缝还在。晚上能听见风从那里进来。'; } },
-      ] },
-    { id:'s_news', weight:2, once:true, minDay:6,
-      title:'无线电里的假消息',
-      text:'同一个频道，两个声音，说的完全相反。一个说已经停火，一个说总攻在即。',
-      options:[
-        { label:'两个都听，自己判断', eff(){ PAll(m=>PMood(m,-6)); PAll(m=>PMood(m,4));
-            return '你听了三个钟头，最后相信了那个说话结巴的。结巴的人不像在念稿。'; } },
-        { label:'关掉，不听了', eff(){ PAll(m=>PMood(m,2)); return '你把旋钮拧到底。隧道里又只剩水滴的声音。'; } },
-      ] },
-    { id:'s_ceasefire', weight:2, once:true, minDay:8,
-      title:'停火了',
-      text:'外面安静了。安静了整整一个白天。无线电里反复说一个词，你们听懂了：停。',
-      options:[
-        { label:'上去看看', eff(){ if(Math.random()<0.55){ G.rescue=Math.min(5,G.rescue+1); PAll(m=>PMood(m,14));
-              return '街上一片白灰，没有人，只有被烧过的车。远处有联合国涂装的车，正在收人。救援+1。'; }
-            addMeter(2); PAll(m=>PHurt(m,8)); return '街上没有人。你走了两个街区，听见一声枪响，然后跑回来了。'; } },
-        { label:'再等等，怕是假的', eff(){ PAll(m=>PMood(m,4)); return '你们没有上去。第二天枪声又响了。'; } },
-      ] },
-  ],
-  endings:{
-    win4:[
-      '格栅外面有人用中文喊：里面有人吗？',
-      '是维和部队。他们拿着手电，一个一个照过来。四个人，一个都没少。',
-      '上去的时候，阳光刺得人睁不开眼。你们在隧道里待了那么多天，忘了白天有多亮。'
-    ],
-    winSome:[
-      '格栅被剪开了。光从上面下来，照着灰尘，像柱子。',
-      '你们一个接一个往上爬。爬到一半，你回头看了一眼黑暗里还有没有别人。',
-      '{lost}留在了下面。'
-    ],
-    winOne:[
-      '你一个人爬上去。上面的人问你还有几个同伴。',
-      '你说没有了。',
-      '你活到了第 {n} 天。隧道里的灯，你走的时候忘了关。'
-    ],
-    fade:[
-      '停火之后，城市被分成了两半。你们这一半没有人来管。',
-      '你们从地铁站走出去，发现外面的人也在往外走，都不知道该去哪。',
-      '战争没有结束。只是不在你们头顶上了。'
-    ],
-    fadeOne:[
-      '停火之后，城市安静得不像话。',
-      '你从地铁站走上来，坐在路边，坐到天黑。',
-      '没有人来找你。战争结束了这件事，也没有人来通知你。'
-    ],
-    dead:[
-      '最后是缺水。管道干了，人也干了。',
-      '没有人下来搜，也没有人知道这里有过人。',
-      '很久以后，地铁重新通车。施工的人在设备间里发现了四具尸体，报上写的是"无名"。'
-    ],
-  }
-};
-
-/* ---------- 场景七：热浪 ---------- */
+/* ---------- 场景六：热浪 ---------- */
 SCENARIOS.heat = {
   id:'heat', name:'热浪', title:'热浪', sub:'HEAT DOME',
   tag:'四十七度',
@@ -2763,7 +2537,6 @@ SCENARIOS.heat = {
       loot:{ food:[4,8], water:[10,16] }, items:[{ id:'shade', p:0.6 }] },
   ],
   items:{
-    padlock:{ name:'挂锁', time:1, desc:'一把老式挂锁，钥匙还在。' },
     water:{ name:'大桶水', time:3, yield:{water:6}, desc:'十八升。抱着下楼要歇两次。' },
     canned:{ name:'罐头', time:1, yield:{food:3}, desc:'铁皮被晒得烫手。' },
     salt:{ name:'盐', time:1, desc:'一大袋。出汗多的人得补这个。' },
@@ -2872,7 +2645,7 @@ intro:'你把所有的窗都关死，拉上遮阳布。屋子里立刻暗下来�
       ] },
     { id:'h_old', weight:2, once:true, minDay:4,
       title:'有人中暑了',
-      text:'阿岚在楼道里坐着坐着就倒下去了。脸通红，皮肤是干的，一滴汗都没有。',
+      text:'Dolores 在楼道里坐着坐着就倒下去了。脸通红，皮肤是干的，一滴汗都没有。',
       options:[
         { label:'用湿毛巾和电解质', hint:'需要：电解质粉', ok:()=>PHas('electrolyte'),
           eff(){ PUse('electrolyte'); const mo=mem('mom'); PHeal(mo,25); PMood(mo,10);
@@ -2917,7 +2690,7 @@ intro:'你把所有的窗都关死，拉上遮阳布。屋子里立刻暗下来�
       text:'整栋楼一点光都没有。连远处的高架也没有灯了。',
       options:[
         { label:'点一根蜡烛', eff(){ PAll(m=>PMood(m,8)); addMeter(1);
-            return '蜡烛的光很小，但__P__的影子都在墙上。小雨数了好几遍。'; } },
+            return '蜡烛的光很小，但__P__的影子都在墙上。Mary Jane 数了好几遍。'; } },
         { label:'摸黑躺着，省根蜡烛', eff(){ PAll(m=>PMood(m,-6)); return '黑暗里什么都看不见，反而听得更清楚。'; } },
       ] },
     { id:'h_water_tank', weight:2, once:true, minDay:5,
@@ -2952,7 +2725,7 @@ intro:'你把所有的窗都关死，拉上遮阳布。屋子里立刻暗下来�
         { label:'把所有容器都拿出去接', eff(){ G.water+=8; addMeter(-2); PAll(m=>PMood(m,14));
             return '盆、桶、锅，全部接满。雨下了四十分钟，你们喝了七天来第一口凉水。'; } },
         { label:'站在门口看雨', eff(){ PAll(m=>PMood(m,10)); addMeter(-1);
-            return '雨水打在脸上。小雨伸出手去接，说像糖。'; } },
+            return '雨水打在脸上。Mary Jane 伸出手去接，说像糖。'; } },
       ] },
   ],
   endings:{
@@ -3095,6 +2868,276 @@ function grantItem(id,n){
   G.inv[id]=(G.inv[id]||0)+(n||1);
   return ITEMS[id].name;
 }
+
+
+/* =========================================================
+   2i. 补充事件（第二个池子）：让每件东西都有用武之地
+   照原版的做法——一件东西对应一类麻烦，手里没有就吃坏结果
+   ========================================================= */
+
+const MUTATE_EVENT = {
+  id:'m_mutate', weight:3, once:true, minDay:4,
+  cond:()=>SC.id==='nuke' && mem('girl') && mem('girl').alive && !mem('girl').mutant,
+  title:'她在楼梯间站了很久',
+  text:'Mary Jane 说下去上个厕所，去了很久。你下去找她，看见她站在楼梯拐角那摊绿色的水边上，一动不动。水是从墙里渗出来的，在黑暗里发着一点光。',
+  options:[
+    { label:'把她抱回来，用湿毛巾擦干净', eff(){
+        const g=mem('girl'); PMood(g,-8); PAll(m=>PMood(m,-3));
+        return '她一路上没说话。擦干净以后，她在你怀里睡着了，睡得很沉。你坐在旁边看了一整夜。'; } },
+    { label:'由她去', eff(){
+        const g=mem('girl');
+        if(Math.random()<0.7){
+          g.mutant=true; PMood(g,6); PAll(m=>PMood(m,-4));
+          return '她转过身来，眼睛在黑暗里反了一下光。'+
+            '第二天早上她照常爬起来，说不渴了。从那天起，她再没生过病，也没喊过渴。';
+        }
+        g.sick=true; g.sickDays=0; PHurt(g,14); PAll(m=>PMood(m,-8));
+        return '当天夜里她开始发烧。烧得很高，烧到说胡话。'; } },
+  ]
+};
+
+
+/* 彩蛋：调到某个不该存在的频段 */
+
+/* 枪和子弹：只在手里有枪的时候才亮出来的选项 */
+
+/* =========================================================
+   照着原版的事件类型补的：蘑菇 / 漏水保一件 / 失眠幻觉 / 兄妹支线
+   ========================================================= */
+const CORE_EVENTS = [
+{
+  id:'c_mushroom', weight:2, once:true, minDay:3,
+  title:'墙上长出蘑菇',
+  text:'墙根那儿冒出一片蘑菇，白生生的，看着挺新鲜。我们盯着看了很久，谁也没先开口——都知道在想的是一件事：能不能吃。',
+  options:[
+    { label:'摘下来煮了吃（+4 份吃的，但会拉肚子）', eff(){
+        G.food=quarter(G.food+4);
+        PAll(m=>{ PHurt(m,6); PMood(m,-3); });
+        if(Math.random()<0.35){ const v=aliveMembers()[0]; if(v){ v.sick=true; v.sickDays=0; } }
+        return '煮了一锅，四个人都吃了。味道很淡，是这半个月来第一口“新鲜”的东西。代价是后半夜轮流跑厕所。'; } },
+    { label:'算了，别拿命试', eff(){ PAll(m=>PMood(m,-3));
+        return '我们把蘑菇刮掉了，刮得很干净。刮完谁都没说话。'; } },
+  ]
+},
+{
+  id:'c_floodpick', weight:2, once:true, minDay:4,
+  cond:()=>PHas('radio')||PHas('map')||PHas('cards'),
+  title:'水渗进来了',
+  text:'水从墙缝里渗进来，地板上一会儿就积了一层。柜子底下那点东西，最多只能抢出来一样。',
+  options:[
+    { label:'先抢收音机', ok:()=>PHas('radio'), eff(){
+        const others=['map','cards'].filter(id=>PHas(id)); others.forEach(id=>PUse(id));
+        PAll(m=>PMood(m,-6));
+        return '收音机抱出来了，其它东西泡在水里。我们把机器擦干，抱在怀里一整夜，像抱个孩子。'; } },
+    { label:'先抢地图', ok:()=>PHas('map'), eff(){
+        const others=['radio','cards'].filter(id=>PHas(id)); others.forEach(id=>PUse(id));
+        PAll(m=>PMood(m,-6));
+        return '地图抢出来了，摊在桌上晾着。上面的街道还在，只是有些已经不在了。'; } },
+    { label:'先抢扑克牌', ok:()=>PHas('cards'), eff(){
+        const others=['radio','map'].filter(id=>PHas(id)); others.forEach(id=>PUse(id));
+        PAll(m=>PMood(m,4));
+        return '牌抢出来了，湿了一角。那天晚上我们还是打了两把，输赢都没人在乎。'; } },
+  ]
+},
+{
+  id:'c_insomnia', weight:2, once:false, minDay:5,
+  title:'没人睡得着',
+  text:'黑暗里全是声音，蜘蛛、脚步声、有人叫你名字。我们都清楚多半是没有的，可还是爬起来看了三次。',
+  options:[
+    { label:'拿医药箱稳住大家', ok:()=>PHas('medkit'), eff(){
+        PUse('medkit'); PAll(m=>{ PMood(m,12); PHeal(m,4); });
+        return '药箱里有安眠的东西。那天晚上所有人都睡着了，睡得很沉，沉到没人听见外面的动静。'; } },
+    { label:'点着蜡烛，坐到天亮', eff(){
+        PAll(m=>PMood(m,4));
+        return '蜡烛点了一夜。我们四个坐着，谁也没说话，但都好了一点。'; } },
+    { label:'硬睡', eff(){
+        PAll(m=>PMood(m,-10)); PAll(m=>PHurt(m,3));
+        return '躺下了，没睡着。天亮了，人像被抽干了一样。'; } },
+  ]
+},
+{
+  id:'c_sibs1', weight:2, once:true, minDay:5,
+  title:'门口来了一对兄妹',
+  text:'一对兄妹站在门外，说他们也在搭营地，缺人手，想请我们过去帮两天。他们说话的时候，妹妹一直看着我们的罐头。',
+  options:[
+    { label:'让一个人过去帮忙', ok:()=>aliveMembers().length>=3, eff(){
+        const m=aliveMembers().filter(x=>!x.away)[0];
+        if(m){ m.away=true; m.exhaust=2; }
+        G.nb=(G.nb||0); G.sibs=1; G.sibsDue=G.day+3;
+        PAll(x=>PMood(x,4));
+        return m.name+'跟着他们去了，说过两天就回来。走的时候他没带多少东西。'; } },
+    { label:'不去，太冒险', eff(){ PAll(m=>PMood(m,-4));
+        return '我们说这里也缺人手。他们点点头，走了。妹妹回头看了一眼。'; } },
+  ]
+},
+{
+  id:'c_sibs2', weight:3, once:true, minDay:6,
+  cond:()=>(G.sibs||0)===1 && G.day>=(G.sibsDue||99),
+  title:'兄妹又来了',
+  text:'他们回来了，还带着我们那个人。人看着累，但是没伤。哥哥手里提着一包东西，说这是帮忙的谢礼。',
+  options:[
+    { label:'收下，谢谢他们', eff(){
+        const m=G.members.find(x=>x.away); if(m){ m.away=false; m.exhaust=1; }
+        G.food=quarter(G.food+4); G.water=quarter(G.water+3); G.sibs=2;
+        PAll(x=>PMood(x,10));
+        return '四份吃的、三份水，还有一句“以后有事可以来找我们”。这年头，这句话比东西值钱。'; } },
+    { label:'什么都不要，把话说清', eff(){
+        const m=G.members.find(x=>x.away); if(m){ m.away=false; m.exhaust=1; }
+        G.sibs=2; PAll(x=>PMood(x,4));
+        return '我们把东西推回去了。他们没多说什么，只是把手在衣服上擦了擦。'; } },
+  ]
+},
+];
+
+const GUN_EVENTS = [
+{
+  id:'g_raid', weight:3, once:false, minDay:4,
+  cond:()=>PHas('gun'),
+  title:'有人来砸门',
+  text:'砸门的人没打算讲道理，铁器一下一下凿在门框上，木屑都掉下来了。我们手里有枪，问题是，开不开。',
+  options:[
+    { label:'对门开一枪', ok:()=>PHas('gun') && PHas('ammo'), eff(){
+        PUse('ammo'); PAll(m=>PMood(m,6)); G.fort=Math.max(1,G.fort);
+        return '一枪打在门框上，外面安静了。过了很久，才听见脚步走远。子弹少了一发，可这一夜能睡了。'; } },
+    { label:'枪举在手里，隔着门喊话', eff(){
+        PAll(m=>PMood(m,2));
+        return '我喊了一句：我们有枪。外面停了停，骂了两句，然后走了。也有可能是去找东西了。'; } },
+    { label:'交东西，破财免灾', ok:()=>G.food>=2, eff(){
+        G.food=quarter(Math.max(0,G.food-3)); PAll(m=>PMood(m,-8));
+        return '我们把三份吃的从门缝里递出去。他们拿了就走，走的时候还笑了一声。'; } },
+  ]
+},
+{
+  id:'g_beast', weight:2, once:true, minDay:5, cond:()=>PHas('gun'),
+  title:'门外有东西',
+  text:'不是人。它在门口转了很久，爪子刮着铁皮，刮得人头皮发麻。我们有枪，也有子弹。',
+  options:[
+    { label:'开门打', ok:()=>PHas('gun') && PHas('ammo'), eff(){
+        PUse('ammo'); G.food=quarter(G.food+4); PAll(m=>PMood(m,4));
+        return '一枪。东西倒下了，是条很大的野狗。我们把它拖进来——四份肉，够吃两天。'; } },
+    { label:'不开门，等它走', eff(){ PAll(m=>PMood(m,-6));
+        return '它刮了一夜，天亮才走。我们一夜没睡。'; } },
+  ]
+},
+];
+
+const ODD_EVENTS = [
+{
+  id:'mars_radio', weight:1, once:true, minDay:7,
+  title:'那个频段不该存在',
+  text:'你把频率拧到一个没有台标的地方。里面有人在说话，语速很慢，说的是一种怪腔怪调的中文，中间夹着哨音。他说他们从很远的地方来，问你们需不需要帮忙。',
+  options:[
+    { label:'听下去', eff(){
+        PAll(m=>PMood(m,20));
+        return '他讲了很久。讲完以后，屋里没有人再发抖。你不知道那算不算幻觉，但那天晚上所有人都睡着了。'; } },
+    { label:'拧走，这不正常', eff(){
+        PAll(m=>PMood(m,-4));
+        return '你拧到别的频段，那里只有静电。之后的几天，你总想再拧回去。'; } },
+  ]
+},
+];
+
+const MORE_NEED_EVENTS = [
+{
+  id:'m_coat', weight:2, once:true, minDay:3, carry:'coat',
+  title:'水泵冻住了',
+  text:'楼下的水泵不上水了。要修，得有人在零下二十几度里出去半天。',
+  fail:{ text:'没有厚外套。出去的那个人的手很快就没了知觉，修到一半只能回来。',
+    eff(){ PAll(m=>PHurt(m,8)); return '水没接上，人冻伤了。'; } },
+  options:[{ label:'穿上外套出去修', eff(){ PAll(m=>PMood(m,5));
+    return '厚外套挡住了风。水泵重新响起来的时候，屋里所有人都在听那个声音。'; } }]
+},
+{
+  id:'m_matches', weight:2, once:true, minDay:4, carry:'matches',
+  title:'炉子灭了',
+  text:'炉子不知道什么时候灭的。屋里一点点凉下去，凉得很慢，慢到人一开始察觉不到。',
+  fail:{ text:'没有火。柴是干的，可就是点不着。你们把柴放回墙角，坐在黑暗里等天亮。',
+    eff(){ PAll(m=>PMood(m,-8)); return '那一夜谁都没睡好。'; } },
+  options:[{ label:'划火柴，重新点着', eff(){ PAll(m=>PMood(m,7));
+    return '第一根就着了。火苗舔上柴的时候，屋里有人长长出了一口气。'; } }]
+},
+{
+  id:'m_thermo', weight:2, once:true, minDay:3, carry:'thermo',
+  title:'谁在发烧',
+  text:'夜里有人一直在出汗。你摸不准是谁，也摸不准是不是自己的手太凉。',
+  fail:{ text:'没有体温计，只能凭手感。等到确定是哪个人在烧，已经烧了一天一夜。',
+    eff(){ const m=aliveMembers()[0]; if(m){ m.sick=true; m.sickDays=1; PHurt(m,10); } return '烧起来的那个人，第二天就下不了地了。'; } },
+  options:[{ label:'用体温计量一遍', eff(){ PAll(m=>PMood(m,4));
+    return '三十八度七。早发现了一天，就有时间把药找出来。'; } }]
+},
+{
+  id:'m_cigarette', weight:2, once:true, minDay:4, carry:'cigarette',
+  title:'楼下有人',
+  text:'楼道的拐角有个人影，不知道蹲了多久。他没有敲门，也没有走。',
+  fail:{ text:'没有能递出去的东西。他站起来走了，走的时候把你放在门口的那只桶也带走了。',
+    eff(){ G.water=Math.max(0,G.water-2); PAll(m=>PMood(m,-4)); return '水少了两份。'; } },
+  options:[{ label:'递一根烟过去', eff(){ PAll(m=>PMood(m,6)); G.rescue=Math.min(5,G.rescue+0);
+    return '他接过去，凑着你的火点着，吸了一口，说了一句什么，然后走了。第二天门口多了一包盐。'; } }]
+},
+{
+  id:'m_raft', weight:2, once:true, minDay:5, carry:'raft',
+  title:'水位又涨了',
+  text:'水已经漫到楼梯第五级。楼上的人开始往更高的地方搬，搬不动的就留在原地。',
+  fail:{ text:'没有船。你们只能抱着能漂的东西，守在最高的那一小块干地上。',
+    eff(){ PAll(m=>PHurt(m,6)); PAll(m=>PMood(m,-8)); return '那一夜过得很慢。'; } },
+  options:[{ label:'把橡皮艇打起来', eff(){ G.food=quarter(G.food+4); G.water=quarter(G.water+3); PAll(m=>PMood(m,8));
+    return '划出去一趟，从对门那栋楼里搬回来四份吃的和三份水。'; } }]
+},
+{
+  id:'m_lifevest', weight:2, once:true, minDay:4, carry:'lifevest',
+  title:'有人落水了',
+  text:'楼下传来拍水的声音，还有人在喊。喊的是谁的名字，你听不清。',
+  fail:{ text:'没有救生衣。你会水，但水又冷又急。人捞上来了，你们两个都冻得说不出话。',
+    eff(){ PAll(m=>PHurt(m,12)); PAll(m=>PMood(m,-6)); return '救回来了，但两个人都病了一场。'; } },
+  options:[{ label:'套上救生衣下水', eff(){ PAll(m=>PMood(m,10));
+    return '救生衣浮着他。人救上来了，是楼上那个老头，他一直在说谢谢。'; } }]
+},
+{
+  id:'m_tourniquet', weight:2, once:true, minDay:4, carry:'tourniquet',
+  title:'血止不住',
+  text:'碎玻璃划开了一道很深的口子。血不是流出来的，是一下一下冒出来的。',
+  fail:{ text:'没有止血带。你们用毛巾按了很久，按到毛巾湿透，人才勉强缓过来。',
+    eff(){ PAll(m=>PHurt(m,20)); return '人救回来了，但那条胳膊以后不太使得上劲。'; } },
+  options:[{ label:'扎上止血带', eff(){ PAll(m=>PMood(m,4));
+    return '血止住了。扎带的时候很疼，但人一直醒着。'; } }]
+},
+{
+  id:'m_salt', weight:2, once:true, minDay:3, carry:'salt',
+  title:'腿抽筋',
+  text:'有人半夜抽筋，抽得整个人缩成一团。这几天出汗太多，喝水也不少，就是不管用。',
+  fail:{ text:'没有盐。只能给他揉，揉到腿上的肉松开，天也亮了。',
+    eff(){ PAll(m=>PHurt(m,6)); PAll(m=>PMood(m,-4)); return '人缓过来了，但一整天都没力气。'; } },
+  options:[{ label:'冲一杯盐水', eff(){ PAll(m=>PMood(m,6));
+    return '咸得他直皱眉，但半个钟头之后腿就不抽了。'; } }]
+},
+{
+  id:'m_ice', weight:2, once:true, minDay:4, carry:'ice',
+  title:'有人中暑了',
+  text:'下午最难熬的那两个小时里，有人靠在墙边滑下去了。皮肤是烫的，人却没有汗。',
+  fail:{ text:'没有冰。你们把水泼在他身上，水很快就温了，然后也热了。',
+    eff(){ PAll(m=>PHurt(m,14)); PAll(m=>PMood(m,-6)); return '人到晚上才醒，醒了也不怎么说话。'; } },
+  options:[{ label:'拿冰块敷', eff(){ PAll(m=>PMood(m,8));
+    return '冰块化得很快，但那是这几天里最有用的一块冰。'; } }]
+},
+{
+  id:'m_fan', weight:2, once:true, minDay:3, carry:'fan',
+  title:'屋里没风',
+  text:'窗都开着，可一点风都没有。空气像一块布，糊在脸上。',
+  fail:{ text:'没有扇子。你们轮流用书扇，扇到手酸，屋里还是那个温度。',
+    eff(){ PAll(m=>PMood(m,-5)); return '一整夜都在流汗。'; } },
+  options:[{ label:'轮着扇', eff(){ PAll(m=>PMood(m,6));
+    return '扇子扇出来的风是热的，但总比没有强。有人扇着扇着睡着了。'; } }]
+},
+{
+  id:'m_shade', weight:2, once:true, minDay:3, carry:'shade',
+  title:'太阳直射进来',
+  text:'中午的太阳从西边那扇窗直直照进来，屋里那一块地方烫得不能站人。',
+  fail:{ text:'没有遮阳的东西。你们把被子钉在窗上，屋里黑了一点，也闷了一点。',
+    eff(){ PAll(m=>PMood(m,-4)); return '屋里像个蒸笼，但好歹没有直射。'; } },
+  options:[{ label:'挂上遮阳布', eff(){ PAll(m=>PMood(m,7));
+    return '遮阳布一挂，那块地终于能站人了。屋里一下暗下来，也凉下来。'; } }]
+},
+];
 
 const BONUS_EVENTS = [
 {
@@ -3289,17 +3332,7 @@ const DIFFS = {
       desc:'水位线一直爬到三楼窗台。整座城变成一个湖。',
       mod:{ start:-1, loot:0.68, event:0.10, dmg:1.25, pack:-4 } },
   ],
-  siege:[
-    { id:'e', name:'对峙', tag:'简单',
-      desc:'双方都不动，偶尔放两炮，像在提醒对方自己还在。',
-      mod:{ start:3, loot:1.30, event:-0.10, dmg:0.8, pack:4 } },
-    { id:'n', name:'攻坚', tag:'普通',
-      desc:'每天都有炮击。楼一栋一栋地塌，灰尘落在所有东西上。',
-      mod:{} },
-    { id:'h', name:'屠城', tag:'困难',
-      desc:'不分军人和平民。街上没有活人，只有跑得太慢的。',
-      mod:{ start:-1, loot:0.68, event:0.10, dmg:1.25, pack:-4 } },
-  ],
+
   heat:[
     { id:'e', name:'高温预警', tag:'简单',
       desc:'四十度。晚上还能降到二十几度，能睡上一觉。',
@@ -3316,13 +3349,215 @@ const DIFFS = {
 /* 当前场景与它的三张表 */
 let SC = null, ITEMS = null, ROOMS = null, EVENTS = null, FUN_LIST = null;
 
+/* 口粮只留两种：罐头（吃的）和水。各个灾种原来五花八门的食品都并进来，
+   但保留各自的条目（一个房间可能摆两三罐），产出统一成该灾种的平均值，总量不变 */
+function normalizeItems(){
+  if(!SC || SC._norm) return;
+  SC._norm = true;
+  const foods = Object.keys(ITEMS).filter(id=>ITEMS[id].yield && ITEMS[id].yield.food);
+  const wats  = Object.keys(ITEMS).filter(id=>ITEMS[id].yield && ITEMS[id].yield.water);
+  // 每个灾种原来吃的/水有多有少，并成一种之后按系数补平，免得某个灾种突然断粮
+  const BOOST = { nuke:0.95, cold:2.2, virus:1.6, zombie:0.95, flood:2.0, heat:0.75 };
+  const k = BOOST[SC.id] || 1.1;
+  const rawF = foods.length ? foods.reduce((a,id)=>a+ITEMS[id].yield.food,0)/foods.length : 0;
+  const rawW = wats.length  ? wats.reduce((a,id)=>a+ITEMS[id].yield.water,0)/wats.length : 0;
+  const avgF = Math.max(2, Math.round(rawF*k));
+  const avgW = Math.max(2, Math.round(rawW*Math.sqrt(k)));
+  foods.forEach(id=>{ ITEMS[id].name='罐头'; ITEMS[id].desc='一罐吃的。铁皮上印着看不懂的字。'; ITEMS[id].yield={ food:avgF }; });
+  wats.forEach(id=>{ ITEMS[id].name='水'; ITEMS[id].desc='一份水。'; ITEMS[id].yield={ water:avgW }; });
+}
+/* ---------- 跨周目的档案 ---------- */
+const META_KEY='s60_meta_v1';
+function loadMeta(){
+  try{ return JSON.parse(localStorage.getItem(META_KEY)) || {runs:0, wins:0, clears:{}}; }
+  catch(e){ return {runs:0, wins:0, clears:{}}; }
+}
+function saveMeta(m){ try{ localStorage.setItem(META_KEY, JSON.stringify(m)); }catch(e){} }
+function metaNote(win){
+  const m=loadMeta();
+  m.runs=(m.runs||0)+1;
+  if(win){ m.wins=(m.wins||0)+1; m.clears=m.clears||{}; m.clears[SC.id]=(m.clears[SC.id]||0)+1; }
+  saveMeta(m);
+  return m;
+}
+
+function paperMeta(){
+  const m=loadMeta();
+  const wrap=el('div','paper-wrap');
+  const p=el('div','paper');
+  p.appendChild(el('div','tape'));
+  p.appendChild(el('div','ph','档案'));
+  p.appendChild(el('div','ptext','玩过 '+(m.runs||0)+' 局，救出去 '+(m.wins||0)+' 次。'));
+  p.appendChild(el('div','psub','每个灾种救出去几回：'));
+  Object.keys(SCENARIOS).forEach(id=>{
+    const c=(m.clears||{})[id]||0;
+    p.appendChild(el('div','ptext', SCENARIOS[id].name+'：'+(c?('★ '+c+' 次'):'还没出去过')));
+  });
+  p.appendChild(el('div','psub','救出去过的灾种，下一局开局会多带一点东西。'));
+  const foot=el('div','pfoot');
+  const go=el('button','pgo','合上');
+  go.onclick=()=>{ G.metaOpen=false; render(); };
+  foot.appendChild(go); p.appendChild(foot);
+  wrap.appendChild(p);
+  return wrap;
+}
+
+
+/* 原版有枪有子弹，我们一直没有。这里给每个灾种补上：
+   枪没子弹没用，子弹没枪也没用——两件都拿到才算数 */
+function injectGun(){
+  if(ITEMS.gun) return;
+  ITEMS.gun  = { name:'猎枪', time:3, desc:'双管的，枪托上有一道裂。' };
+  ITEMS.ammo = { name:'子弹', time:1, desc:'一小盒，十二发，剩八发。' };
+  const room = (ROOMS||[])[Math.floor((ROOMS||[]).length/2)];
+  if(room && room.pool){ room.pool = room.pool.filter(x=>x!=='gun' && x!=='ammo'); room.pool.push('gun','ammo'); }
+}
+
 function selectScenario(id){
   SC = SCENARIOS[id] || SCENARIOS.nuke;
   ITEMS = SC.items;
+  normalizeItems();
   ROOMS = SC.rooms;
-  EVENTS = SC.events.concat(TRAP_EVENTS, REQUEST_EVENTS, NEED_EVENTS, BONUS_EVENTS, [arcEvent()].filter(Boolean));
+  injectGun();
+  EVENTS = SC.events.concat(TRAP_EVENTS, REQUEST_EVENTS, NEED_EVENTS, MORE_NEED_EVENTS, [MUTATE_EVENT].filter(Boolean), GUN_EVENTS, CORE_EVENTS, ODD_EVENTS, BONUS_EVENTS, [arcEvent()].filter(Boolean));
+  EVENTS.forEach(ev=>{ const tx=EVENT_TEXT[ev.id]; if(tx) ev.text=tx; });
   FUN_LIST = SC.fun || ['cards','book'];
 }
+
+
+/* =========================================================
+   各灾种自己的环境麻烦（替代统一的"虫害"）
+   极寒不会长虫，但会结霜；热浪不长霉，但东西坏得快
+   ========================================================= */
+const THREATS = {
+  nuke:   { name:'落灰',   clear:'擦一遍',  cost:{ water:1 }, sick:0.18,
+            grow:'窗台上又积了一层灰。', lie:'灰里带着东西。有人咳了一整夜。' },
+  cold:   { name:'结霜',   clear:'生火化霜', cost:{ wood:1 },  chill:0.30,
+            grow:'墙上的霜结到了手掌那么厚。', lie:'屋里冷得待不住。有人手指冻得发白。' },
+  virus:  { name:'病菌',   clear:'拿消毒液擦', cost:{ water:1 }, sick:0.24,
+            grow:'角落里那股味道，闻久了头晕。', lie:'那种东西飘在空气里。有人开始发烧。' },
+  zombie: { name:'腐臭',   clear:'冲一遍',   cost:{ water:1 }, raid:0.20,
+            grow:'楼下的味道顺着楼道爬上来。', lie:'味道把东西引到楼下来了。门外有动静。' },
+  flood:  { name:'霉斑',   clear:'刮掉',     cost:{ water:1 }, sick:0.22,
+            grow:'墙根长出一片黑绿色的东西。', lie:'霉味进了肺里。有人整夜在咳。' },
+  heat:   { name:'腐坏',   clear:'收拾',     cost:{ water:1 }, spoil:0.30,
+            grow:'东西坏得比吃得快。', lie:'最后那点存粮也开始坏了。' },
+};
+function curThreat(){ return THREATS[SC.id] || THREATS.nuke; }
+
+
+/* =========================================================
+   事件正文（口语版）：原版那种爸爸记日记的口气
+   只换正文，选项和数值一律不动
+   ========================================================= */
+const EVENT_TEXT = {
+  /* ---- 核战 ---- */
+  knock:'敲门声。我们四个同时不动了，连筷子都停在半空。敲三下，停一停，再三下，敲得挺客气——这年头客气的人才吓人。',
+  fever:'半夜有人一直在出汗。我摸不准是谁，手太凉，摸谁都觉得烫。',
+  leak:'屋顶开始滴水。滴在铁皮上，一声一声，数到后半夜我就数不下去了。',
+  raid:'有人在撬门。不是敲门，是撬，铁器别着门框的声音，一下一下，很有耐心。',
+  rat:'一只老鼠从柜子底下窜出来，直奔那袋开的罐头。它也不怕人。',
+  signal:'收音机里有声音了，沙沙的，中间能听出有人在说话。',
+  static:'只有静电。我调了半个钟头，什么也没有，就是那种沙沙声。',
+  neighbor:'隔壁的门是开着的。看了两天了，一直那么开着，没人关。',
+  bear:'Mary Jane 抱着膝盖坐在角落，一天没说话了。',
+  blackout:'冰箱先咔了一声，然后整栋楼一起沉下去。楼下那家的狗开始叫，叫得没完。',
+  stranger:'楼梯上坐着个男人，不知道坐了多久。他没有敲门，也没有走。',
+  dust:'通风口往里灌土，一股铁锈味。落在窗台上，一层，抹一下手上全是。',
+  rain:'下雨了。不是干净的那种雨，落在地上，颜色发黄。',
+  dream:'我梦见地震还没发生，我们在饭桌上，菜是热的。',
+  plane:'有飞机声，很远，也可能是很近。这地方听什么都失真。',
+  mold:'罐头开了没吃完，边上长出一圈白毛。',
+  song:'Ted 把口琴摸出来了，吹了两句，又停下。',
+  cough:'有人开始咳嗽，一声接一声，咳到弯腰。',
+  photo:'相册从包里翻出来了，压在罐头底下，边角湿了。',
+  oldlady:'三下，停，再一下。这个节奏跟昨天那次一样。',
+  brokendoor:'门关不严了，夜里能感觉到有风从缝里进来。',
+  ghost:'Dolores 说沙发上坐着个人。我看了半天，那儿只有一件没叠的外套。',
+  chenfix:'老陈在拆那个通风口，说里面能通到隔壁那间。',
+
+  /* ---- 极寒 ---- */
+  c_pipe:'水管冻裂了，水在墙里结成一块，半夜裂开的时候，声音跟枪响一样。',
+  c_fire:'有人来借火，冻得话都说不利索。他说他那边一晚上没生起来了。',
+  c_snow:'门被雪埋了，推不开，只能往外挖。',
+  c_gas:'屋里有一股甜味，我不知道你们闻没闻到。',
+  c_frost:'有人手指发白了，捏上去没感觉，像捏别人的手。',
+  c_light:'山那边有灯，在闪，不是烧火的那种闪。',
+  c_wolf:'垃圾桶那边有动静，翻了很久，不像是人。',
+  c_axe:'柴只剩两天的了。楼后面那排树，砍两棵够烧一阵。',
+  c_dog:'门口有条狗趴着，瘦得能看见肋骨，看见人也不跑。',
+  c_ice:'屋檐上挂了一排冰锥，最长的那个有半米。',
+  c_silence:'对面楼顶的烟囱，前两天还冒烟，今天没冒。',
+  c_letter:'楼道里捡到一封信，没寄出去，邮票都贴好了。',
+  c_frozen_door:'门冻住了，推不动，像被什么东西从外面顶着。',
+  c_return:'敲门的还是那个人。上次来借火那个，手上的冻伤好像更重了。',
+  c_dog_back:'那条狗又回来了。它站在楼道口，回头看了一眼，像是要带我们去哪儿。',
+  c_aurora:'天上有极光。绿的，一条一条，从这头到那头。',
+
+  /* ---- 病毒 ---- */
+  v_door:'楼下有人敲门，隔一阵敲一阵，说是来拿药的。',
+  v_drop:'空投。落在街对面，箱子摔开了，东西撒了一地。',
+  v_wall:'隔壁的咳嗽声停了两天，今天又开始了，比以前轻。',
+  v_fever:'有人开始发烧。量了一下，三十八度九。',
+  v_notice:'楼下的通知换了，新的那张贴在旧的上面，只露出来半截。',
+  v_rumor:'听说三号楼那边有药，是个护士自己带了点下来。',
+  v_van:'一辆殡仪车停在楼下，停了很久，没有人下来。',
+  v_seal:'门上贴了封条，红纸黑字，写着不要让里面的人出来。',
+  v_sms:'手机忽然响了，是一条短信，发件人是一串乱码。',
+  v_nurse:'楼下站着个护士，戴着口罩，手里夹着一叠表。',
+  v_smoke:'外面在烧东西，烟从窗缝里进来，呛得人睁不开眼。',
+  v_test:'翻到一个自测盒，还剩两根。',
+  v_quiet:'隔壁安静了。整整一天，一点声音都没有。',
+  v_thanks:'门口放着一个袋子，不知道是谁放的，放下就走了。',
+  v_sick:'那天在楼下抢东西的那几个人，今天又出现了。',
+  v_light:'对面楼有一扇窗亮着灯，一直亮着，不像临时点的。',
+
+  /* ---- 丧尸 ---- */
+  z_horde:'它们从街上过去了。没有跑，就是走，走得很慢，可一直没停。',
+  z_knock:'有人在敲门。敲得很有规律，跟人不太一样。',
+  z_bitten:'他伤在胳膊上，伤口是咬的，很深，边缘发黑。',
+  z_pa:'广播自己响了，不是我们放的，就那么响了。',
+  z_stroller:'门口停着一辆婴儿车，轮子还在轻轻晃，像是在动。',
+  z_walkie:'对讲机里有声音，很轻，有人在叫，叫的是编号。',
+  z_block:'后门被堵了。不是东西挡着，是它们站在那儿，站了两天了。',
+  z_car:'楼下有一辆车没锁，门开着，钥匙还在上面。',
+  z_baby:'有婴儿在哭。听了很久，那个哭声不太对，节奏太均匀。',
+  z_dog:'一条狗蹲在门口，不叫，就看着门。',
+  z_rain:'下雨了。下雨的时候味道能淡一点，它们也会走远一点。',
+  z_army:'有直升机。我们听见了，然后看见了影子，从楼上过。',
+  z_neighbor:'隔壁店门口画着一个记号，红色的叉，画得很新。',
+  z_nurse:'阿珍把药箱放在门口，说她那边用不上了。',
+  z_turn:'绑在床上的那个人，今天一直在动。绳子勒进肉里了，他好像感觉不到。',
+  z_day:'白天很安静。街上一个人都没有，也没有它们。',
+
+  /* ---- 洪水 ---- */
+  f_knock:'有人划着木板来敲门，板上有两个孩子，一个老的在划。',
+  f_line:'一根电线垂进水里，随水波晃，连着的那头还带着电。',
+  f_boat:'一艘船从楼下过，很慢，船上堆着东西，看不清人。',
+  f_body:'水面上漂着东西，卡在楼下的窗台上，一直没走。',
+  f_floor:'地板在响，踩上去会陷一点，像下面空了。',
+  f_rain:'雨停了。停了以后反而更安静，能听见水在墙里面走。',
+  f_loot:'楼下有人翻东西，翻得很慢，一件一件往外拿。',
+  f_supply:'楼上掉下来一个箱子，砸在水里，露出一半。',
+  f_cold:'夜里凉了，水面上一片雾，隔着半层楼都看不见楼梯。',
+  f_dog:'水面上有一条狗在游，游得很慢，像不知道该往哪边。',
+  f_tide:'又下了一场，水比早上高了两级台阶。',
+  f_aid:'广播里在念东西，念的是路段和编号，声音很平。',
+
+  /* ---- 热浪 ---- */
+  h_tap:'水龙头干了，拧开只有空气，管道里咕咕响了两声就没了。',
+  h_fire:'对楼着火了，看得见火，看不见人。',
+  h_water:'楼上的人下来讨水，站在门口，捧着一个桶，一句话不说。',
+  h_old:'有人中暑了，靠在墙边上滑下去。皮肤烫，可一点汗都没有。',
+  h_truck:'送水车停在两条街外，队伍排得很长，看不见头。',
+  h_loot:'有人扒着窗户往下看，看了很久。',
+  h_night:'夜里终于凉了。凉下来的那两三个钟头，是这一天里唯一能喘气的。',
+  h_dark:'停电第九个晚上。蜡烛只剩三根，我每天都在数。',
+  h_water_tank:'楼顶的水箱还剩一点，爬上去能接到，一趟半小时。',
+  h_neighbor_die:'楼上没动静了。前两天还听见他们弄东西的声音。',
+  h_shelter:'学校成了避难点，广播里念了地址。可要走过去，得穿过四个街区。',
+  h_rain:'下雨了。落下来是热的，落在地上冒白气。',
+};
 
 /* =========================================================
    3. 状态与工具
@@ -3392,60 +3627,60 @@ function isComfortItem(id){
 /* ---------- 家里人的话：说什么，取决于他现在是什么状态 ---------- */
 const CHAT = {
   dad: {
-    ok:['老周把工具摊在膝盖上，一样一样擦干净，再一样一样收好。',
-        '老周蹲在门口听外面的动静，听了很久，站起身说：没事。'],
-    hungry:['老周说他不急，明天就有了。他把自己那份推给了小雨。',
+    ok:['Ted 把工具摊在膝盖上，一样一样擦干净，再一样一样收好。',
+        'Ted 蹲在门口听外面的动静，听了很久，站起身说：没事。'],
+    hungry:['Ted 说他不急，明天就有了。他把自己那份推给了 Mary Jane 。',
             '他把口袋翻了个底朝天，翻出半块饼干，掰成了四份。'],
-    thirsty:['老周舔了舔嘴唇，说这水有点铁锈味，然后一口气喝干了。',
+    thirsty:['Ted 舔了舔嘴唇，说这水有点铁锈味，然后一口气喝干了。',
              '他把水壶倒过来抖了抖，说还有。其实已经没有了。'],
-    sick:['老周咳了两声，把手在裤子上蹭了蹭，说没事，老毛病。',
+    sick:['Ted 咳了两声，把手在裤子上蹭了蹭，说没事，老毛病。',
           '他半夜坐起来咳，咳完就靠着墙，一直坐到天亮。'],
-    hurt:['换药的时候老周一声没吭，只是额头上全是汗。',
+    hurt:['换药的时候 Ted  一声没吭，只是额头上全是汗。',
           '他试着抬了抬那条胳膊，抬到一半停住了，说等两天就好。'],
-    low:['老周坐在角落里，把手电筒开了关、关了开，一晚上没停。',
+    low:['Ted 坐在角落里，把手电筒开了关、关了开，一晚上没停。',
          '他忽然问了一句：我们还能出去吗。然后自己接了一句：能。'],
   },
   mom: {
-    ok:['阿岚在数药盒里还剩几片，数了三遍。',
-        '阿岚把每个人身上的伤都看了一遍，说都还行。'],
-    hungry:['阿岚说她不饿，让我们先吃。她的碗一直没动。',
+    ok:['Dolores 在数药盒里还剩几片，数了三遍。',
+        'Dolores 把每个人身上的伤都看了一遍，说都还行。'],
+    hungry:['Dolores 说她不饿，让我们先吃。她的碗一直没动。',
             '她说再撑两天，她记得楼下超市还有罐头。'],
     thirsty:['她把水倒进每个人的杯子里，最后自己那杯只倒了一个底。',
              '她把最后一点水含在嘴里，很久才咽下去。'],
-    sick:['阿岚把口罩往上拉了拉，说：别靠太近，会过给你们。',
+    sick:['Dolores 把口罩往上拉了拉，说：别靠太近，会过给你们。',
           '她一边发抖一边给自己量体温，量完把体温计揣兜里了。'],
     hurt:['她给自己缠绷带，缠得歪歪扭扭，还说这样就行。',
           '她揉着那条腿，说蹲久了，站起来麻。'],
-    low:['阿岚把碗洗了三遍，水一点没少。',
+    low:['Dolores 把碗洗了三遍，水一点没少。',
          '她在纸上写字，写完又划掉，划掉了大半页。'],
   },
   son: {
-    ok:['小宇把扑克牌摊了一地，一个人玩两边的牌。',
+    ok:['Timmy 把扑克牌摊了一地，一个人玩两边的牌。',
         '他在墙上用炭笔画了一道，说这是第几天。'],
-    hungry:['小宇说他不饿。说完肚子响了一声，他把被子往头上拉了拉。',
+    hungry:['Timmy 说他不饿。说完肚子响了一声，他把被子往头上拉了拉。',
             '他把碗底刮得吱吱响，说这声音真难听。'],
     thirsty:['他一口把水喝完，然后又装作没喝过的样子。',
              '他问能不能喝雨水，被瞪了一眼，就没再问。'],
     sick:['他烧得脸通红，还在说学校那场球赛。',
           '他半夜说梦话，喊的是同桌的名字。'],
     hurt:['他把受伤的手藏在身后，问起来就说是撞的。',
-          '他自己换纱布，笨手笨脚，最后是阿岚接过去的。'],
+          '他自己换纱布，笨手笨脚，最后是 Dolores  接过去的。'],
     low:['他盯着门看了一整晚，说外面好像有人在叫他。',
          '他把耳朵贴在墙上，说墙里有声音。'],
   },
   girl: {
-    ok:['小雨把玩偶摆成一排，正在给它们上课。',
-        '小雨问还有几天能出去，没有人答得上来。'],
-    hungry:['小雨问：爸爸，今天还吃饭吗？',
+    ok:['Mary Jane 把玩偶摆成一排，正在给它们上课。',
+        'Mary Jane 问还有几天能出去，没有人答得上来。'],
+    hungry:['Mary Jane 问：Ted，今天还吃饭吗？',
             '她把自己那份分成两顿，说这样晚上就不会饿醒。'],
     thirsty:['她把杯子倒过来，看还有没有最后一滴。',
              '她舔了舔嘴唇，说嘴唇像砂纸。'],
-    sick:['小雨烧得迷迷糊糊，一直喊妈妈。',
+    sick:['Mary Jane 烧得迷迷糊糊，一直喊 Dolores 。',
           '她说梦见自己在游泳，水是甜的。'],
     hurt:['她摔了一跤，膝盖破了，谁问都说一点都不疼。',
           '她把手伸出来给人看，说这里，这里也疼。'],
-    low:['小雨抱着玩偶坐在最里面，谁叫都不应。',
-         '她给玩偶取了个新名字，叫"爸爸"。'],
+    low:['Mary Jane 抱着玩偶坐在最里面，谁叫都不应。',
+         '她给玩偶取了个新名字，叫"Ted"。'],
   },
 };
 
@@ -3490,6 +3725,8 @@ function newGame(scenarioId, shelterId, diffId){
   const sh = shList.find(s=>s.id===shelterId) || shList[0] || null;
   const dfList = DIFFS[SC.id] || [];
   const df = dfList.find(d=>d.id===diffId) || dfList[1] || { id:'n', name:'普通', tag:'普通', desc:'', mod:{} };
+  const meta = loadMeta();
+  const veteran = (meta.wins||0)>0;
   return {
     scenario: SC.id,
     shelter: sh,
@@ -3509,6 +3746,7 @@ function newGame(scenarioId, shelterId, diffId){
     food:0, water:0,
     inv:{},
     day:1, totalDays:TOTAL_DAYS,
+    veteran:veteran,
     members:makeMembers(),
     log:[],
     rescue:0,
@@ -3529,6 +3767,17 @@ function newGame(scenarioId, shelterId, diffId){
     alloc:null,
     paper:null,
     actionUsed:false,
+    pests:0,
+    grime:0,
+    diaryLog:[],
+    nb:0, nbDay:0,
+    metaOpen:false,
+    specCd:{},
+    logOpen:false,
+    scout:0,
+    calm:0,
+    quest:0,
+    questDue:0,
     exp:null,
     walks:[],
     over:false,
@@ -3602,12 +3851,19 @@ function finishScavenge(){
     else if(it.yield && it.yield.water){ w+=Math.round(it.yield.water*ym); }
     else { G.inv[id]=(G.inv[id]||0)+1; }
   }
+  // 老兵继承：救出去过，这一局开局多带一点
+  if(G.veteran){
+    G.inv.tape=(G.inv.tape||0)+1;
+    G.inv.bandage=(G.inv.bandage||0)+1;
+    f+=2; w+=2;
+  }
   G.food+=f; G.water+=w;
   G.stats.scavenged=G.carry.length;
   G.log=[];
   const lost=[];
   ['mom','son','girl'].forEach(id=>{ const m=mem(id); if(m && !G.grab[id]){ m.alive=false; lost.push(m.name); } });
   if(G.flags) G.flags.left=lost;
+  if(G.veteran) say('上一局你们是从这里出去的。这一次，角落多了卷胶带和一卷绷带——像是上一次的自己留下的。','dim');
   say(SC.intro,'scene');
   say('你数了数带下来的东西：一共 '+G.carry.length+' 件，背包 '+packUsed()+'/'+G.pack+' 格。角落还堆着之前存的 '+BAL.startFood+' 份食物、'+BAL.startWater+' 份水。','text');
   const alive0=aliveMembers().length;
@@ -3645,6 +3901,7 @@ const allocCost = () => {
 };
 
 function openAlloc(){
+  G.allocHidden = false;
   G.alloc = { done:false, food:{}, water:{} };
   homeMembers().forEach(m=>{ G.alloc.food[m.id]=0; G.alloc.water[m.id]=0; });
   G.paper = { type:'alloc' };
@@ -3671,14 +3928,15 @@ function confirmAlloc(){
 
   homeMembers().forEach(m=>{
     const f=A.food[m.id]||0, w=A.water[m.id]||0;
+    const wEff = m.mutant ? 0 : w;
     // 吃 1 份刚好抵一天；多吃能补回储备（最多囤 3 天）
     const cap = 3 + (G.shelterLv-1)*0.5;
-    m.foodDays  = Math.min(cap, quarter(m.foodDays  + f*1.2 - 1));
-    m.waterDays = Math.min(cap, quarter(m.waterDays + w*1.5 - 1));
+    m.foodDays  = f>=0.99 ? cap : Math.min(cap, quarter(m.foodDays  + f*1.4 - 0.7));
+    m.waterDays = m.mutant ? m.waterDays : (wEff>=0.99 ? cap : Math.min(cap, quarter(m.waterDays + wEff*1.6 - 0.8)));
     // 吃饱喝足：缓和情绪，也能压住小病
     if(f>=1 && w>=1){
       PMood(m,3);
-      if(m.sick && Math.random()<0.22){ m.sick=false; m.sickDays=0; say(m.name+'吃了顿饱的，烧退了下去。','ok'); }
+      if(m.sick && Math.random()<0.32){ m.sick=false; m.sickDays=0; say(m.name+'吃了顿饱的，烧退了下去。','ok'); }
     } else if(f>=0.5 && w>=0.5){ PMood(m,1); }
   });
   saveGame();
@@ -3700,45 +3958,50 @@ function tickNeeds(){
     const fd=m.foodDays, wd=m.waterDays;
     let dmg=0, dm=0;
 
-    if(fd < -0.01){
-      dmg += Math.min(5, Math.ceil(-fd)*1.5); // 越饿越狠
-      dm  -= 2;
+    // 原版是两段：先「饥饿/口渴」（不伤身体），再「饥荒/脱水」才开始掉
+    if(fd < -1.99){
+      dmg += Math.min(6, Math.ceil(-fd-2)*1.8);
     }
-    if(wd < -0.01){
-      dmg += Math.min(10, Math.ceil(-wd)*3);  // 缺水比缺粮快得多
-      dm  -= 3;
+    if(wd < -1.79 && !m.mutant){
+      dmg += Math.min(9, Math.ceil(-wd-1.8)*2.6);
     }
-    if(m.sick) dmg+=3;
+    if(fd < -0.01) dm -= 1;
+    if(wd < -0.01 && !m.mutant) dm -= 2;
+    if(m.sick) dmg+=2;
+    // 吃饱喝足，身体自己会好
+    if(fd>0.4 && wd>0.4 && !m.sick){ dmg-=3; dm+=2; }
 
     // 伤势：重伤会持续消耗身体，骨折更狠
     if(m.injury>0){
       m.injuryDays=(m.injuryDays||0)+1;
       if(m.injury>=3) dmg+=3;
       else if(m.injury===2) dmg+=1;
+      // 原版：伤不会自己好，带伤放着有概率转成生病
+      if(!m.sick && Math.random()<0.12){
+        m.sick=true; m.sickLeft=rnd(10,20); m.sickDays=0;
+        say(m.name+'的伤口开始化脓，人烧起来了。','warn');
+      }
+    } else {
+      m.injuryDays=0;
     }
     if(dmg) PHurt(m, Math.round(dmg*(((G.diff&&G.diff.mod)||{}).dmg||1)));
 
-    // 伤会慢慢好，但要吃得饱、不发烧
-    if(m.injury>0 && m.injury<4 && fd>=0 && wd>=0 && !m.sick && Math.random()<0.28){
-      m.injury--; m.injuryDays=0;
-      say(m.name+'的伤好了一些。','ok');
-    }
 
     // 饿到一定程度会生病
-    if(!m.sick && (fd<-2 || wd<-1.5) && Math.random()<0.24){
+    if(!m.mutant && !m.sick && (fd<-3 || wd<-2.6) && Math.random()<0.08){
       m.sick=true; m.sickDays=0;
       say(m.name+'开始发烧。人在这种状态下，做什么都慢半拍。','warn');
     }
-    if(m.sick && fd>=0 && wd>=0 && Math.random()<0.3){
+    if(m.sick && fd>=-1 && wd>=-1 && Math.random()<0.45){
       m.sick=false; m.sickDays=0;
       say(m.name+'的烧退了，能自己坐起来了。','ok');
     }
 
     dm += (fd>=0 && wd>=0) ? 2 : -2;
-    if(fd<-1) dm-=3;
-    if(wd<-1) dm-=3;
+    if(fd<-2) dm-=1;
+    if(wd<-2) dm-=2;
     if(m.sick) dm-=2;
-    if(hasFun()) dm+=1;
+    if(hasFun()) dm+=2;
     dm -= lateDrain();          // 日子越久，人越绷不住
     PMood(m,dm);
 
@@ -3774,7 +4037,14 @@ function tickNeeds(){
       killMember(m,'断水第 '+Math.max(1,Math.round(m.waterLimit))+' 天，人干在了角落里'); return;
     }
     if(m.sanDays>=5){ killMember(m,'已经不说话了。第五天早上，他没有再睁开眼'); return; }
-    if(m.sickDays>=5){ killMember(m,'烧了五天。没有药，烧到最后人就不动了'); return; }
+    if(m.sick){
+      m.sickDays=(m.sickDays||0)+1;
+      if(m.sickLeft==null) m.sickLeft=rnd(10,20);
+      // 身上还有伤的话，烧退得更慢
+      if(m.injury>0) m.sickLeft-=1;
+      m.sickLeft--;
+      if(m.sickLeft<=0){ killMember(m,'烧到最后人就不动了'); return; }
+    }
   });
 }
 
@@ -3789,7 +4059,7 @@ function killMember(m, reason){
 /* 能不能干活：太饿太渴太崩溃的人会拒绝出门 */
 function canWork(m){
   const legHurt = m.injury>=3 && (m.hurtPart==='腿'||m.hurtPart==='脚');
-  return m.alive && !m.sick && !legHurt && (m.exhaust||0)<=0 && m.sanity>=25 && m.foodDays > -1.2 && m.waterDays > -0.8;
+  return m.alive && !m.sick && !legHurt && (m.exhaust||0)<=0 && m.sanity>=25 && m.foodDays > -4 && m.waterDays > -3;
 }
 
 function tickWorld(){
@@ -3817,6 +4087,86 @@ function tickWorld(){
     if(SC.food.line && !G.flags.foodSaid){
       G.flags.foodSaid=1;
       say(SC.food.line,'ok');
+    }
+  }
+
+  // 崩溃的人会乱来：砸东西、伤人、跑出去（原版设定）
+  aliveMembers().forEach(m=>{
+    if(m.sanity>=25 || m.mutant) return;
+    if(Math.random()>=0.14) return;
+    const roll=Math.random();
+    if(roll<0.4){
+      const own=Object.keys(G.inv).filter(id=>ITEMS[id] && !ITEMS[id].yield);
+      if(own.length){
+        const id=own[Math.floor(Math.random()*own.length)];
+        PUse(id);
+        say(m.name+'把'+ITEMS[id].name+'砸了。谁拦他，他就冲谁喊。','warn');
+        return;
+      }
+    }
+    if(roll<0.72){
+      const others=aliveMembers().filter(x=>x.id!==m.id);
+      if(others.length){
+        const v=others[Math.floor(Math.random()*others.length)];
+        PHurt(v, 8); PAll(x=>PMood(x,-10));
+        say(m.name+'突然冲着'+v.name+'过去。拉开的时候，两个人都挂了彩。','warn');
+        return;
+      }
+    }
+    m.away=true; (G.walks=G.walks||[]).push({ id:m.id, days:0, total:rnd(2,4), back:true });
+    say(m.name+'一句话没说，推开门就出去了。','warn');
+  });
+
+  // 传染：一个病号会慢慢把整屋带上
+  const sickOnes = aliveMembers().filter(m=>m.sick && !m.mutant);
+  if(sickOnes.length){
+    aliveMembers().forEach(m=>{
+      if(!m.sick && !m.mutant && Math.random()<0.07){
+        m.sick=true; m.sickLeft=rnd(10,20); m.sickDays=0;
+        say(m.name+'也开始咳了。','warn');
+      }
+    });
+  }
+
+  // 身上开始有味：隔几天攒一次，不洗就会生病
+  // 特长是被动的：不用点，活着就在起作用
+  const alive = id => { const m=mem(id); return m && m.alive && !m.away; };
+  // Dolores 是护士：家里有伤，会自己慢慢好
+  if(alive('mom') && !mem('mom').sick){
+    const hurt = aliveMembers().filter(x=>x.injury>0 && x.injuryDays>0);
+    if(hurt.length && Math.random()<0.45){
+      const h = hurt[0];
+      h.injury = Math.max(0, h.injury-1); h.injuryDays = 0;
+      say('Dolores 把伤口重新处理了一遍，'+h.name+'看起来好了一点。','ok');
+    }
+  }
+  // Ted 是维修工：隔几天自己把门窗紧一遍
+  if(alive('dad') && G.tick4%4===0 && (G.fort||0)<5){
+    G.fort = (G.fort||0)+1;
+    say('Ted 又把门框紧了一遍，没跟谁说。','dim');
+  }
+  // Mary Jane 在，屋里就不容易炸
+  if(alive('girl')) G.calm = Math.max(G.calm||0, 1);
+
+  G.grime = G.grime||0;
+  if(G.tick4%3===0 && G.grime<3) G.grime++;
+
+  // 每个灾种自己的环境麻烦：攒到两堆就开始咬人
+  const TH=curThreat();
+  G.pests = G.pests||0;
+  if(G.tick4%3===0 && G.pests<3){ G.pests++; say(TH.grow,'dim'); }
+  if(G.pests>=2 && Math.random()<0.5){
+    if(TH.sick && Math.random()<TH.sick){
+      const v=aliveMembers()[Math.floor(Math.random()*aliveMembers().length)];
+      if(v && !v.sick && !v.mutant){ v.sick=true; v.sickDays=0; say(TH.lie,'warn'); }
+    } else if(TH.raid && Math.random()<TH.raid){
+      say(TH.lie,'warn');
+      PAll(m=>PMood(m,-8)); G.fort=Math.max(0,G.fort-1);
+    } else if(TH.spoil && Math.random()<TH.spoil){
+      const lost=Math.min(G.food, rnd(1,2));
+      if(lost>0){ G.food=quarter(G.food-lost); say(TH.lie+' 坏了 '+lost+' 份。','warn'); }
+    } else if(TH.chill && Math.random()<TH.chill){
+      PAll(m=>PHurt(m,4)); PAll(m=>PMood(m,-5)); say(TH.lie,'warn');
     }
   }
 
@@ -3888,7 +4238,7 @@ function tickExpedition(){
 
   const P=e.place;
   const team=e.ids.map(mem).filter(Boolean);
-  team.forEach(m=>{ m.away=false; if(m.alive) m.exhaust=2; });
+  team.forEach(m=>{ m.away=false; if(m.alive && !m.mutant){ m.exhaust=1; m.fatigue=Math.min(100,(m.fatigue||0)+30); } });
   const snap=team.map(m=>({ id:m.id, name:m.name, hp:m.health, san:m.sanity, sick:m.sick }));
 
   let food=0, water=0, log=[]; const found=[];
@@ -3897,16 +4247,26 @@ function tickExpedition(){
   const mult=(BAL.lootMult||1)*(SC.lootMult||1)*(((G.diff&&G.diff.mod)||{}).loot||1);
   food = Math.round((rnd(P.loot.food[0],P.loot.food[1]) + bonus*0.8) * mult);
   water = Math.round((rnd(P.loot.water[0],P.loot.water[1]) + bonus*0.4) * mult);
+  // Timmy 跑得快、眼睛尖：他去的那些地方总能多摸出点东西
+  if(idsHas(e.ids,'son')){ food = Math.round(food*1.6); water = Math.round(water*1.6); }
 
   // ---- 带出去的那件东西 ----
   const fx = carryFx(e.carry);
-  let risk = Math.min(0.95, P.risk * ((e.weather && e.weather.risk) || 1));
+  let risk = Math.min(0.95, P.risk * ((e.weather && e.weather.risk) || 1) + ((mem(e.ids[0]) && mem(e.ids[0]).fatigue>=60) ? 0.10 : 0));
   if(fx){
     risk = Math.max(0.04, risk + (fx.risk||0));
     food += fx.food||0;
     water += fx.water||0;
     if(fx.rescue){ G.rescue=Math.min(5,G.rescue+fx.rescue);
       log.push('他们靠'+(ITEMS[e.carry]?ITEMS[e.carry].name:'带出去的东西')+'收到了外面的消息。'); }
+    if(fx.gamble){
+      if(Math.random()<fx.gamble.p){
+        food += fx.gamble.food||0; water += fx.gamble.water||0;
+        log.push(fx.gamble.note+'。');
+      } else {
+        log.push('牌摊开了，没人愿意下场。');
+      }
+    }
     if(fx.note && !fx.rescue) log.push(fx.note+'。');
     if(fx.breakP && Math.random()<fx.breakP){
       PUse(e.carry);
@@ -3959,6 +4319,7 @@ function tickExpedition(){
 
   // 伤病
   team.forEach(m=>{
+    if(m.mutant) return;              // 变异的人不吃这一套
     if(Math.random()<risk){
       const dmg=rnd(16,32);
       PHurt(m,dmg); PMood(m,-10);
@@ -3979,7 +4340,7 @@ function tickExpedition(){
 
   // 状态不好的人，会在外面走散或者回不来
   team.forEach(m=>{
-    if(!m.alive) return;
+    if(!m.alive || m.mutant) return;  // 变异的人不会走丢
     let p=0;
     if(m.sanity<45) p += (45-m.sanity)/45*0.42;   // 越恍惚越容易走丢
     if(m.foodDays<-0.5) p += 0.08;
@@ -4121,11 +4482,12 @@ const QUARREL_TOPICS = [
 ];
 
 function quarrelChance(){
-  let p=0.10;
-  if(G.food<=3 || G.water<=3) p+=0.10;
-  if(aliveMembers().some(m=>m.sanity<45)) p+=0.10;
+  if((G.day-(G.lastQuarrel||-9))<2) return 0;   // 吵完至少隔一天
+  let p=0.06;
+  if(G.food<=3 || G.water<=3) p+=0.08;
+  if(aliveMembers().some(m=>m.sanity<45)) p+=0.07;
   if(G.exp) p+=0.05;                       // 有人在外面，家里更绷着
-  return Math.max(0.04, Math.min(0.30, p));
+  return Math.max(0.03, Math.min(0.20, p));
 }
 
 function canWalkOut(m){
@@ -4207,8 +4569,94 @@ function tickWalks(){
   });
 }
 
+/* 一个上门换东西的人：他挑几件你有的，换水和吃的 */
+/* 身上有味了：烧水擦身，或者忍着 */
+function makeGrime(){
+  if((G.grime||0)<2) return null;
+  return {
+    id:'grime', title:'身上有味了',
+    text:'屋里那股味道已经不是一天两天了。衣服硬得能立起来，头发黏成一缕一缕。有人开始躲着别人坐。',
+    options:[
+      { label:'烧两桶水，挨个擦一遍', ok:()=>G.water>=2, eff(){
+          G.water=quarter(G.water-2); G.grime=0;
+          PAll(m=>PMood(m,8)); PAll(m=>PHeal(m,2));
+          return '水是凉的，擦到一半就凉透了。但擦完，屋里那股味道散了一半，人也像人了一点。'; } },
+      { label:'忍着，把水省下来喝', eff(){
+          PAll(m=>PMood(m,-8));
+          if(Math.random()<0.5){
+            const v=aliveMembers()[Math.floor(Math.random()*aliveMembers().length)];
+            if(v && !v.sick && !v.mutant){ v.sick=true; v.sickDays=0; }
+            return '第二天有人开始发烧。那种味道里的东西，最后都进了人的身体。';
+          }
+          return '你们把窗户开了很久，味道散了一些。谁都没说话。'; } },
+    ]
+  };
+}
+
+function makeTrade(){
+  const own = Object.keys(G.inv).filter(id=>ITEMS[id] && !ITEMS[id].yield);
+  if(own.length<1) return null;
+  const want = own[Math.floor(Math.random()*own.length)];
+  const f = rnd(3,5), w = rnd(3,5);
+  const opts = [
+    { label:'换：'+ITEMS[want].name+' → '+f+' 份吃的 + '+w+' 份水', ok:()=>PHas(want),
+      eff(){ PUse(want); G.food=quarter(G.food+f); G.water=quarter(G.water+w); PAll(m=>PMood(m,3));
+        return '他接过'+ITEMS[want].name+'，把东西放下就走了。走之前回头看了一眼你们这扇门。'; } },
+    { label:'不换，让他走', eff(){ PAll(m=>PMood(m,-2)); return '他站着看了一会儿，转身下楼。脚步声在楼道里响了很久。'; } },
+  ];
+  return { id:'trade', title:'有人上门', text:'敲门的人抱着一个布包，说他手里有吃的和水，想要点“用不上的东西”。他看了一圈屋子，目光在角落停了一下。', options:opts };
+}
+
+/* 楼下的老两口：第一次求助，第二次回报，第三次是他们出事 */
+function neighborEvent(){
+  if((G.nb||0)===0 && G.day>=4 && G.day<=8){
+    return { id:'nb1', title:'敲门的老两口', text:'是对门那对老夫妻。他们说家里没吃的了，问能不能分一点。老太太站在后面，手一直攥着袖子。',
+      options:[
+        { label:'分两天的口粮给他们', ok:()=>G.food>=3, eff(){ G.food=quarter(G.food-3); G.nb=1; G.nbDay=G.day+3; PAll(m=>PMood(m,8));
+            return '老头连着说了三声谢谢，说一定还。他们下楼的时候走得很慢。'; } },
+        { label:'说我们也快没了', eff(){ G.nb=-1; PAll(m=>PMood(m,-6));
+            return '老太太点点头，什么也没说。门关上以后，你听见他们在楼道里站了很久。'; } },
+      ] };
+  }
+  if((G.nb||0)===1 && G.day>=(G.nbDay||99)){
+    return { id:'nb2', title:'他们来还东西了', text:'老头抱着一个布包站在门口，说这是他们攒下的，一定要留下。',
+      options:[
+        { label:'收下', eff(){ G.food=quarter(G.food+4); G.water=quarter(G.water+3); G.nb=2; G.nbDay=G.day+3; PAll(m=>PMood(m,6));
+            return '布包里是四份吃的和三份水，还有一小包糖。'; } },
+      ] };
+  }
+  if((G.nb||0)===2 && G.day>=(G.nbDay||99)){
+    return { id:'nb3', title:'楼下在砸门', text:'砸门的声音从下面传上来，夹着老太太的喊声。老头在喊一个名字，一遍一遍。',
+      options:[
+        { label:'开门下去', eff(){ G.nb=3; PAll(m=>PHurt(m,8)); PAll(m=>PMood(m,10));
+            return '你们把楼下的人赶走了。老头胳膊上挨了一下，但还站得住。他们把那半袋米全塞给了你们。'; } },
+        { label:'把门顶死，谁都别出去', eff(){ G.nb=-2; PAll(m=>PMood(m,-18));
+            return '砸门声停了。之后那一层再没有过声音。Mary Jane 问了一句楼下怎么了，没人回答。'; } },
+      ] };
+  }
+  return null;
+}
+
 function maybeEvent(){
   if(G.day<2) return;
+
+  // 0) 邻居线
+  const nev = neighborEvent();
+  if(nev){
+    if(G.today) G.today.event=nev.title;
+    G.pending=nev;
+    say('—— '+nev.title+' ——','day'); say(nev.text,'text'); return;
+  }
+
+  // 0) 军队救援线：该走下一步了
+  const qev = questEvent();
+  if(qev){
+    if(G.today) G.today.event=qev.title;
+    G.pending=qev;
+    say('—— '+qev.title+' ——','day');
+    say(qev.text,'text');
+    return;
+  }
 
   // 1) 预约事件优先：这是"选择之后才发生的后果"
   const due=G.queue.findIndex(q=>q.day<=G.day);
@@ -4223,6 +4671,23 @@ function maybeEvent(){
       return;
     }
   }
+
+  // 1.35) 身上有味：攒够了就发一次
+  const gev = makeGrime();
+  if(gev && Math.random()<0.28){
+    G.pending=gev; if(G.today) G.today.event=gev.title;
+    say('—— '+gev.title+' ——','day'); say(gev.text,'text'); return;
+  }
+
+  // 1.4) 有人来换东西：用手上用不上的，换点吃的喝的
+  if(G.day>=3 && Math.random()<0.10){
+    const tev=makeTrade();
+    if(tev){ G.pending=tev; if(G.today) G.today.event=tev.title;
+      say('—— '+tev.title+' ——','day'); say(tev.text,'text'); return; }
+  }
+
+  // 安抚过的两天里，不容易吵起来
+  if((G.calm||0)>0 && Math.random()<0.65){ G.calm--; }
 
   // 1.5) 家里憋久了会吵：争吵不进事件池，可以反复发生
   if(aliveMembers().filter(m=>!m.away).length>=2 && Math.random()<quarrelChance()){
@@ -4261,13 +4726,21 @@ function checkEnd(){
   // 结束时清档
   if(G.over) return true;
   if(G.over) return true;
+  // 两个大人都不在了，剩下孩子撑不住——本局结束
+  if((!mem('dad')||!mem('dad').alive) && (!mem('mom')||!mem('mom').alive)){
+    if(!G.over){
+      G.over=true; G.phase='end'; G.ending='dead'; metaNote(false); clearSave();
+      say('两个大人都没了。剩下的人坐在屋里，谁也不知道该干什么。','warn');
+      return true;
+    }
+  }
   if(allDead()){
-    G.over=true; G.phase='end'; G.ending='dead'; clearSave();
+    G.over=true; G.phase='end'; G.ending='dead'; metaNote(false); clearSave();
     return true;
   }
   // 救援队到了
   if(G.rescueDays!=null && G.rescueDays<=0){
-    G.over=true; G.phase='end'; G.ending='win'; clearSave();
+    G.over=true; G.phase='end'; G.ending='win'; metaNote(true); clearSave();
     return true;
   }
   if(G.day>G.totalDays){
@@ -4278,6 +4751,7 @@ function checkEnd(){
     }
     G.over=true; G.phase='end';
     G.ending = (G.rescueDays!=null) ? 'win' : 'fade';
+    metaNote(G.ending==='win');
     clearSave();
     return true;
   }
@@ -4319,26 +4793,60 @@ function weatherText(){
 }
 
 /* 早上那一页：只写外面和家里的现状，不剧透 */
+
+/* 一个人现在的样子，用一两个词说完——原版日记就是这么收尾巴的 */
+function moodWord(m){
+  if(!m.alive) return '不在了';
+  if(m.mutant) return '怪怪的，但精神很好';
+  if(m.sick) return '病着';
+  if(m.sanity<30) return '不太对劲，一直在自言自语';
+  if(m.sanity<55) return '情绪低落';
+  if(m.health<45) return '很虚';
+  if(m.injury>=2) return '伤还没好';
+  if((m.fatigue||0)>=60) return '累得不行';
+  if(m.foodDays<-1) return '饿着';
+  if(m.waterDays<-1) return '渴着';
+  if((m.exhaust||0)>0) return '刚回来，还没缓过来';
+  if(m.sanity>=85 && m.health>=80) return '还好';
+  return '还行';
+}
+function statusLine(){
+  const live=G.members.filter(m=>m.alive);
+  if(!live.length) return '';
+  return live.map(m=> m.away ? (m.name+' 还在外面') : (m.name+' '+moodWord(m))).join('，')+'。';
+}
+
+/* 今天要抛给玩家的那个问题 */
+function diaryQuestion(){
+  const live=G.members.filter(m=>m.alive && !m.away);
+  if(!live.length) return '';
+  if(G.food<=2 || G.water<=2) return '东西撑不了几天了。今天先紧着谁吃？';
+  if(G.exp) return G.exp.ids.map(i=>mem(i).name).join('和')+'还在外面。我们还能撑到他回来吗？';
+  if(!G.actionUsed) return '今天还做点什么吗，还是就这么坐着？';
+  return '明天要不要让人出去碰碰运气？';
+}
+
 function composeMorningDiary(){
   const W=G.weather, out=[];
-  if(W) out.push('外面'+W.name+'。'+W.text);
+  out.push('第 '+G.day+' 天。');
   const away=G.exp?mem(G.exp.ids[0]):null;
-  if(away) out.push(away.name+'还在外面，第 '+G.exp.elapsed+' 天了。走的时候没回头。');
-  if(G.walks && G.walks.length){
+  if(away) out.push(away.name+' 还在外面，第 '+G.exp.elapsed+' 天了。走的时候没回头，我也没喊。');
+  else if(G.walks && G.walks.length){
     const names=G.walks.map(w=>{ const m=mem(w.id); return m?m.name:'?'; }).join('、');
     const gone=Math.max(1, (G.walks[0].total||1) - G.walks[0].days + 1);
-    out.push(names+'还没回来。已经出去 '+gone+' 天了。');
+    out.push(names+' 还没回来。走了 '+gone+' 天了，门一直没响。');
+  } else {
+    out.push('睡醒的时候有一会儿没反应过来自己在哪儿。天花板还在，就是灰又厚了一层。');
   }
-  const alive=G.members.filter(m=>m.alive).length;
-  if(alive>1 && !away && !(G.walks && G.walks.length)) out.push('家里人都还在。门窗还是昨天的样子。');
-  if(G.food<=2) out.push('吃的只够今天了。');
-  else if(G.water<=2) out.push('水只剩个底。');
-  else out.push('东西还够撑两天。');
-  if(W && W.out<=0) out.push('今天出不了门。');
-  else if(W && W.out<1) out.push('今天出门要当心。');
-  const ld=lateDrain();
-  if(ld>=1) out.push(ld>=3 ? '在这里待得越久，人越难保持清醒。有时候一整天，没有人说一句话。'
-                           : '在这里待得越久，越容易想那些不该想的事。');
+  if(W) out.push('外面'+W.name+'。'+W.text);
+  if(G.food<=2) out.push('吃的见底了。柜子翻到底，翻出半包碎的，倒进碗里也就那么点。');
+  else if(G.water<=2) out.push('水剩个底。壶拿起来晃一晃，能听见声音。');
+  else out.push('东西还够吃两天，先不想那么远。');
+  if(W && W.out<=0) out.push('今天出不去。');
+  else if(W && W.out<1) out.push('今天出门得小心点。');
+  out.push(statusLine());
+  const q=diaryQuestion();
+  if(q) out.push(q);
   return out.join('\n');
 }
 
@@ -4349,24 +4857,112 @@ function winReady(){
   return !SC.win || !SC.win.extra || SC.win.extra();
 }
 
+/* ---------- 军队救援：一条要走完的线，不是凑够数就有人来 ---------- */
 function tickRescue(){
   if(G.over) return;
-  if(G.rescueDays==null){
-    if(G.day>=BAL.earlyWinDay && winReady()){
-      G.rescueDays=2;
-      say('★ '+((SC.win && SC.win.line)||'救援队确认了你们的位置。'),'ok');
-      say('他们两天后到。撑住这两天。','ok');
-    }
+  if(G.rescueDays!=null){
+    G.rescueDays--;
+    if(G.rescueDays>0) say('救援还有 '+G.rescueDays+' 天。','dim');
     return;
   }
-  G.rescueDays--;
-  if(G.rescueDays>0) say('救援还有 '+G.rescueDays+' 天。','dim');
+  // 还没开始：有收音机、并且已经从广播里听出点东西，才有资格接上头
+  if((G.quest||0)===0 && G.day>=5 && (PHas('radio') || G.rescue>=2) && G.rescue>=1){
+    G.quest=1; G.questDue=G.day;
+    say('★ 收音机里那个女声停了一下，好像换了个频段在等谁应答。','ok');
+  }
+}
+
+const QUEST_STEPS = {
+  1:{
+    title:'电台那头有人在等',
+    text:'频率干净得反常。那个女声问：有人吗。问了三遍，中间隔着很长的空白。',
+    options:[
+      { label:'对着话筒说：我们在', eff(){
+          G.quest=2; G.questDue=G.day+2; PAll(m=>PMood(m,10));
+          return '她说别挂，然后问你们在哪栋楼。你要给他们一个能听得懂的坐标。'; } },
+      { label:'把收音机关掉', eff(){
+          G.quest=0; PAll(m=>PMood(m,-8));
+          return '你伸手把音量拧到底。屋里一下子安静，安静得让人后悔。'; } },
+    ]
+  },
+  2:{
+    title:'报坐标',
+    text:'她说他们要对位置：楼号、楼层、朝向。没有一样能让她认出来的东西，她找不到你们。',
+    options:[
+      { label:'摊开地图，念上面的标记', ok:()=>PHas('map'), eff(){
+          PUse('map'); G.quest=3; G.questDue=G.day+2; PAll(m=>PMood(m,8));
+          return '她跟着你念的街道名核对了一遍，说：知道了。这两个字让你差点坐在地上。'; } },
+      { label:'按亮手电，对着窗外闪', ok:()=>PHas('flashlight'), eff(){
+          PUse('flashlight'); G.quest=3; G.questDue=G.day+2; PAll(m=>PMood(m,8));
+          return '她让你每隔十秒闪一下。对面楼上有回应，两短一长。'; } },
+      { label:'凭记忆，一点一点给她描述', eff(){
+          G.quest=3; G.questDue=G.day+3; PAll(m=>PMood(m,-4));
+          return '你说了半个钟头：哪面墙塌了、哪棵树还在、楼下那辆车是什么颜色。她最后说：大概知道了。'; } },
+    ]
+  },
+  3:{
+    title:'他们要先清一条路',
+    text:'她说北边那条街被堵死了，车开不进来。要么你们自己清一段，要么他们换一天再来。',
+    options:[
+      { label:'拿家伙去清路', ok:()=>PHas('axe')||PHas('crowbar')||PHas('shovel'), eff(){
+          const tool = PHas('axe')?'axe':(PHas('crowbar')?'crowbar':'shovel');
+          PUse(tool); G.quest=4; G.questDue=G.day+2; PAll(m=>PMood(m,8)); PAll(m=>PHurt(m,4));
+          return '你们清了半天，手上全是口子。回来的时候，远远看见有车灯在另一头晃。'; } },
+      { label:'用加固过的门挡着，等他们绕路', ok:()=>G.fort>=3, eff(){
+          G.quest=4; G.questDue=G.day+2;
+          return '她沉默了一会儿，说行，那我们绕。你要听得出她不太高兴。'; } },
+      { label:'空着手也去搬', eff(){
+          G.quest=4; G.questDue=G.day+3; PAll(m=>PHurt(m,6)); PAll(m=>PMood(m,-4));
+          return '你们用手搬。搬完一段，手抖得端不住碗，但路通了一截。'; } },
+    ]
+  },
+  4:{
+    title:'她问：你们那儿还有孩子吗',
+    text:'她说营地里有几个孩子，什么都缺。她不是要东西，就是问问。',
+    options:[
+      { label:'拿一本书给她', ok:()=>PHas('book'), eff(){
+          PUse('book'); finishQuest(); return '她说谢谢，说孩子们会喜欢。然后让你别走开。'; } },
+      { label:'把扑克牌给她', ok:()=>PHas('cards'), eff(){
+          PUse('cards'); finishQuest(); return '她说这下那几个小的有事干了。然后让你别走开。'; } },
+      { label:'把那个旧玩偶给她', ok:()=>PHas('bear'), eff(){
+          PUse('bear'); PMood(mem('girl'),-6); finishQuest(); return 'Mary Jane 看着你把玩偶塞进袋子，没说话。'; } },
+      { label:'打包一点口粮给她带回去', ok:()=>G.food>=3, eff(){
+          G.food=quarter(G.food-3); finishQuest();
+          return '她推辞了一下，还是收下了。她说：我记住你们这份了。'; } },
+    ]
+  },
+};
+
+function finishQuest(){
+  const w = SC.win;
+  if(w && w.extra && !w.extra()){
+    G.quest=4; G.questDue=G.day+2;
+    say('她说车会来，但你们那栋楼里现在没法进人——先把屋子收拾出来。','warn');
+    return;
+  }
+  G.quest=5; G.rescueDays=2;
+  say('★ '+((SC.win && SC.win.line)||'她说：我们明天出发。'),'ok');
+  say('他们两天后到。撑住这两天。','ok');
+}
+
+/* 该发的救援事件：返回事件对象（没有就返回 null） */
+function questEvent(){
+  if(G.quest>=5 || G.quest<1) return null;
+  if(G.day < (G.questDue||0)) return null;
+  const step = QUEST_STEPS[G.quest];
+  if(!step) return null;
+  return { id:'quest_'+G.quest, title:step.title, text:step.text, options:step.options };
 }
 
 function nextDay(){
   // 先给刚过去的这一天写一页（晚上）
   const dText = composeDiary();
   if(!G.over) G.diary = { day:G.day, text:dText };
+  if(!G.over){
+    G.diaryLog=G.diaryLog||[];
+    const old=G.diaryLog.find(x=>x.day===G.day);
+    if(old) old.pm=dText; else G.diaryLog.push({ day:G.day, am:(G.diaryAm&&G.diaryAm.day===G.day?G.diaryAm.text:''), pm:dText });
+  }
 
   G.pending=null;
   G.actionUsed=false;
@@ -4385,6 +4981,7 @@ function nextDay(){
 }
 
 function endOfDay(){
+  if(G.alloc && !G.alloc.done) confirmAlloc();   // 没分就直接行动 = 按当前分配（默认全空）结算
   tickWorld();
   tickExpedition();
   if(checkEnd()){ render(); return; }
@@ -4398,7 +4995,7 @@ function endOfDay(){
 function actRest(){
   if(G.actionUsed || G.pending || G.over) return;
   G.actionUsed=true;
-  PAll(m=>{ PHeal(m,9); PMood(m,12); });
+  PAll(m=>{ PHeal(m,9); PMood(m,12); m.fatigue=Math.max(0,(m.fatigue||0)-45); });
   say('你们裹着所有能盖的东西挤在一起睡了很久。有人打呼噜。这在以前是件讨厌的事。','ok');
   endOfDay();
 }
@@ -4454,6 +5051,54 @@ function actFarm(){
   G.water-=2;
   G.farm=6;
   say('你把种子撒进楼下那小块土里，浇了两份水。六天后应该能吃上。','ok');
+  endOfDay();
+}
+
+/* 分工行动：用某个人的本事 */
+function actSpec(id){
+  if(G.actionUsed || G.pending || G.over) return;
+  G.actionUsed=true;
+  G.specCd=G.specCd||{};
+  const m=mem(id);
+  if(id==='mom'){
+    const hurt=aliveMembers().filter(x=>x.injury>0).sort((a,b)=>b.injury-a.injury)[0];
+    if(hurt){ hurt.injury=Math.max(0,hurt.injury-1); hurt.injuryDays=0; PHeal(hurt,6); }
+    PAll(x=>PMood(x,4));
+    say('Dolores 把袖子挽起来，说：按住这儿。她手上没有药，但她知道该按哪儿。','ok');
+    G.specCd.mom=4;
+  } else if(id==='dad'){
+    G.fort=Math.min(5,(G.fort||0)+1);
+    PAll(x=>PMood(x,3));
+    say('Ted 把门框重新钉了一遍，又拿铁皮补了块缝。干完以后他拍了拍门，说：这下结实了。','ok');
+    G.specCd.dad=4;
+  } else if(id==='son'){
+    G.scout=1;
+    PAll(x=>PMood(x,3));
+    say('Timmy 把这一片的路又走了一遍，回来在地上画了几笔：这条近，那条有人。','ok');
+    G.specCd.son=3;
+  } else if(id==='girl'){
+    G.calm=2;
+    PAll(x=>PMood(x,6));
+    say('Mary Jane 坐在地板上，把玩偶摆在膝盖上，小声说些什么。屋里没人再提高声音。','ok');
+    G.specCd.girl=4;
+  }
+  endOfDay();
+}
+
+/* 打扫：按灾种付出代价，把环境的麻烦压下去 */
+function actClean(){
+  if(G.actionUsed || G.pending || G.over) return;
+  const TH=curThreat();
+  const cost=TH.cost||{ water:1 };
+  const kind = cost.wood ? 'wood' : 'water';
+  const have = kind==='wood' ? (G.inv.wood||0) : G.water;
+  if(have < cost[kind]){ say(kind==='wood'?'柴不够，火生不起来。':'连打扫的水都没有。','warn'); render(); return; }
+  G.actionUsed=true;
+  if(kind==='wood'){ G.inv.wood=(G.inv.wood||0)-1; if(G.inv.wood<=0) delete G.inv.wood; }
+  else G.water=quarter(G.water-1);
+  G.pests=Math.max(0, G.pests-2);
+  PAll(m=>PMood(m,4));
+  say('你们把屋里收拾了一遍——'+TH.clear+'。屋里终于像个人待的地方。','ok');
   endOfDay();
 }
 
@@ -4554,12 +5199,14 @@ function skipDay(){
 
 function openMap(){
   if(G.actionUsed || G.pending || G.over) return;
+  if(G.exp && !G.members.some(m=>m.away)) G.exp=null;   // 自愈：人都回来了还挂着"在外面"
   if(G.weather && G.weather.out<=0){
     say('今天外面'+G.weather.name+'，出不去的。'+G.weather.text,'warn');
     render(); return;
   }
   if(G.exp){ say('已经有人在外面了，等他回来再说。','warn'); render(); return; }
   if(homeMembers().length<2){ say('得留一个人在家。','warn'); render(); return; }
+  if(!homeMembers().some(canWork)){ say('现在没有能出门的人。','warn'); render(); return; }
   G.pick={ step:'place', place:null, ids:[], carry:null };
   render();
 }
@@ -4603,6 +5250,7 @@ function launch(){
   G.pick=null;
 
   const dRange=placeDays(P);
+  if(G.scout){ dRange[0]=Math.max(1,dRange[0]-1); dRange[1]=Math.max(dRange[0],dRange[1]-1); }
   const W=G.weather;
   // 好天气能省一天，坏天气会多耽搁
   const days=Math.max(1, rnd(dRange[0],dRange[1]) - ((W && W.fast)||0));
@@ -4613,6 +5261,7 @@ function launch(){
   if(W && W.out<1 && Math.random()<(W.extraP||0)) extra=Math.max(extra, 1+(Math.random()<0.35?1:0));
   const total=days+extra;
   G.exp={ ids:ids, place:P, left:total, totalDays:total, elapsed:1, short:0, carry:pick.carry, weather:W };
+  if(G.scout){ G.exp.short=1; G.scout=0; }
   G.stats.expeditions++;
 
   const names=ids.map(id=>mem(id).name).join('和');
@@ -4673,7 +5322,10 @@ function renderLayer(){
   if(G.diary){ L.appendChild(paperDiary()); L.className='on'; return; }
   if(G.report){ L.appendChild(paperReport()); L.className='on'; return; }
   if(G.diaryAm){ L.appendChild(paperDiary()); L.className='on'; return; }
-  if(G.alloc && !G.alloc.done){ L.appendChild(paperAlloc()); L.className='on'; return; }
+  if(G.metaOpen){ L.appendChild(paperMeta()); L.className='on'; return; }
+  if(G.logOpen){ L.appendChild(paperLog()); L.className='on'; return; }
+  if(G.itemInfo){ L.appendChild(paperItemInfo()); L.className='on'; return; }
+  if(G.alloc && !G.alloc.done && !G.allocHidden){ L.appendChild(paperAlloc()); L.className='on'; return; }
   L.className='';
 }
 
@@ -4732,15 +5384,27 @@ function rationIcon(kind,id,val){
   const fill=el('div','fill');
   ghost.style.backgroundImage='url("'+ICON_URL[kind]+'")';
   fill.style.backgroundImage='url("'+ICON_URL[kind]+'")';
-  const pct=Math.max(0,Math.min(100,(val/2)*100));
+  const pct=Math.max(0,Math.min(100,val*100));
   fill.style.clipPath='inset('+(100-pct)+'% 0 0 0)';
   box.appendChild(ghost); box.appendChild(fill);
-  box.title = fmtQ(val)+' / 2 —— 左键加四分之一，右键清空';
+  box.title = fmtQ(val)+' 份（1 份够一天）—— 左键加 1/4，右键清空';
   box.onclick=()=>bumpAlloc(kind,id,0.25);
   box.oncontextmenu=(e)=>{ e.preventDefault(); clearAlloc(kind,id); return false; };
   return box;
 }
 
+/* 一键加满：按现有库存，尽量给每个人 1 份饭 + 1 份水 */
+function fillAlloc(){
+  const A=G.alloc; if(!A || A.done) return;
+  let f=G.food, w=G.water;
+  homeMembers().forEach(m=>{
+    const one = Math.min(1, quarter(f));
+    A.food[m.id]  = one; f = quarter(f - one);
+    const oneW = Math.min(1, quarter(w));
+    A.water[m.id] = oneW; w = quarter(w - oneW);
+  });
+  render();
+}
 function setAllAlloc(v){
   const A=G.alloc; if(!A || A.done) return;
   homeMembers().forEach(m=>{ A.food[m.id]=v; A.water[m.id]=v; });
@@ -4749,16 +5413,17 @@ function setAllAlloc(v){
 
 function paperAlloc(){
   const wrap=el('div','paper-wrap');
-  const p=el('div','paper');
+  const p=el('div','paper plain');
   p.appendChild(el('div','tape'));
   p.appendChild(el('div','ph','第 '+G.day+' 天 · 配给'));
-  p.appendChild(el('div','psub','每人每天需要 1 份食物、1 份水。给不够，身体会记住——先是饿，然后是病，最后是绝望。'));
+  const nn=homeMembers().length;
+  p.appendChild(el('div','psub','你们 '+nn+' 个人，一天要吃掉 '+quarter(nn*0.7)+' 份、喝掉 '+quarter(nn*0.8)+' 份水。给不够，身体会记住——先是饿，然后是病，最后是绝望。'));
 
   const tbl=el('div','rtable');
   homeMembers().forEach(m=>{
     const f=G.alloc.food[m.id]||0, w=G.alloc.water[m.id]||0;
     const row=el('div','rrow');
-    row.appendChild(el('div','rname', m.name+'<i>'+m.role+'</i>'));
+    row.appendChild(el('div','rname', m.name));
 
     const ics=el('div','icons');
     ics.appendChild(rationIcon('food', m.id, f));
@@ -4769,7 +5434,7 @@ function paperAlloc(){
     zero.onclick=()=>clearAllocBoth(m.id);
     row.appendChild(zero);
 
-    row.appendChild(el('div','rstate', statusOf(m)));
+    row.appendChild(el('div','rstate', statusOf(m) + (m.mutant?' · 不用喝水':'')));
     tbl.appendChild(row);
   });
   p.appendChild(tbl);
@@ -4777,14 +5442,37 @@ function paperAlloc(){
   const c=allocCost();
   const foot=el('div','pfoot');
   const quick=el('div','pquick');
-  const q1=el('button','qbtn','每人 1 份'); q1.onclick=()=>setAllAlloc(1);
+  const q1=el('button','qbtn','一键加满（每人 1 份）'); q1.onclick=()=>fillAlloc();
   const q2=el('button','qbtn','清空'); q2.onclick=()=>setAllAlloc(0);
-  quick.appendChild(q1); quick.appendChild(q2);
+  const q3=el('button','qbtn','先去看看（稍后再分）'); q3.onclick=()=>{ G.allocHidden=true; render(); };
+  quick.appendChild(q1); quick.appendChild(q2); quick.appendChild(q3);
   foot.appendChild(quick);
   const go=el('button','pgo','确认分配');
   const over = c.f>G.food+1e-9 || c.w>G.water+1e-9;
   go.disabled=over;
   go.onclick=confirmAlloc;
+  foot.appendChild(go);
+  p.appendChild(foot);
+  wrap.appendChild(p);
+  return wrap;
+}
+
+/* 物品说明 */
+function paperItemInfo(){
+  const id=G.itemInfo;
+  const it=ITEMS[id]||{name:'?',desc:'看不出是什么。'};
+  const wrap=el('div','paper-wrap');
+  const p=el('div','paper');
+  p.appendChild(el('div','tape'));
+  p.appendChild(el('div','ph','物品'));
+  p.appendChild(el('div','ptitle', itemIcon(id)+' '+it.name));
+  p.appendChild(el('div','psub','占 '+slotsOf(id)+' 格'));
+  const use = ITEM_USE[id];
+  p.appendChild(el('div','ptext', it.desc||'看不出是什么。'));
+  if(use) p.appendChild(el('div','psub','<b>用途</b>：'+use));
+  const foot=el('div','pfoot');
+  const go=el('button','pgo','知道了');
+  go.onclick=()=>{ G.itemInfo=null; render(); };
   foot.appendChild(go);
   p.appendChild(foot);
   wrap.appendChild(p);
@@ -4869,7 +5557,9 @@ function renderTop(){
     t.innerHTML='选择灾种';
   } else if(G.phase==='codex'){
     t.innerHTML='物品图鉴';
-  } else if(G.phase==='endings'){
+  } else if(G.phase==='meta'){
+  main.appendChild(paperMeta());
+} else if(G.phase==='endings'){
     t.innerHTML='结局收集';
   } else if(G.phase==='diffpick'){
     t.innerHTML=(SC?SC.name+' · ':'')+'选择难度';
@@ -4914,10 +5604,10 @@ function renderSide(){
     c.appendChild(el('div','sh','已装进包里 · '+G.carry.length));
     const t=el('div','tags');
     if(!G.carry.length) t.appendChild(el('span','tag','还是空的'));
-    G.carry.forEach(id=>t.appendChild(el('span','tag',''+ITEMS[id].name)));
+    G.carry.forEach(id=>{ const tg=el('span','tag',''+ITEMS[id].name); tg.style.cursor='pointer'; tg.onclick=()=>dropItem(id); t.appendChild(tg); });
     c.appendChild(t);
     c.appendChild(el('div','sh',''));
-    c.appendChild(el('div','rs','<span style="font-size:13px;line-height:1.65;color:#78897f">包里就这么多地方。<br>装不下的，就永远留在这里。</span>'));
+    c.appendChild(el('div','rs','<span style="font-size:13px;line-height:1.65;color:#78897f">点一下包里的东西可以放回去。<br>装不下的，就永远留在这里。</span>'));
     side.appendChild(c);
     return;
   }
@@ -4984,9 +5674,13 @@ function renderSide(){
     const n=G.inv[id];
     const def=ITEMS[id];
     if(!def){ return; }   // 兜底：事件里给了当前场景没有定义的物品，不要让整页崩掉
-    it.appendChild(el('span','tag'+(FUN_LIST.indexOf(id)>=0||isComfortItem(id)?' gold':''),itemIcon(id)+' '+def.name+(n>1?' ×'+n:'')));
+    const tg=el('span','tag'+(FUN_LIST.indexOf(id)>=0||isComfortItem(id)?' gold':''),itemIcon(id)+' '+def.name+(n>1?' ×'+n:''));
+    tg.style.cursor='pointer';
+    tg.onclick=()=>{ G.itemInfo=id; render(); };
+    it.appendChild(tg);
   });
   ic.appendChild(it);
+  ic.appendChild(el('div','rs','<span style="font-size:12px;color:#78897f">点物品可以看它是什么、占几格</span>'));
   side.appendChild(ic);
 
   // 成员
@@ -4994,7 +5688,7 @@ function renderSide(){
   mc.appendChild(el('div','sh','成员 '+aliveMembers().length+' / '+G.members.length));
   G.members.forEach(m=>{
     const row=el('div','mem'+(m.alive?'':' gone')+(m.away?' away':''));
-    const who=el('div','who',m.name+'<i>'+m.role+'</i>');
+    const who=el('div','who',m.name);
     row.appendChild(who);
     let desc = m.alive ? describe(m) : '已经没了';
     const cf=m.alive ? comfortOf(m) : null;
@@ -5012,6 +5706,7 @@ function renderMain(){
   if(G.phase==='select') return renderSelect(main);
   if(G.phase==='codex') return renderCodex(main);
   if(G.phase==='endings') return renderEndingStats(main);
+  if(G.phase==='meta'){ main.appendChild(paperMeta()); return; }
   if(G.phase==='diffpick') return renderDiffPick(main);
   if(G.phase==='shelterpick') return renderShelterPick(main);
   if(G.phase==='scavenge') return renderScavenge(main);
@@ -5175,6 +5870,11 @@ function renderSelect(main){
     b3.innerHTML='<div class="ct">结局收集</div><div class="ch">'+st.got+' / '+st.total+'</div>';
     b3.onclick=()=>{ G={phase:'endings'}; render(); };
     ch.appendChild(b3);
+    const b4=el('button','choice');
+    const mm=loadMeta();
+    b4.innerHTML='<div class="ct">档案</div><div class="ch">玩了 '+(mm.runs||0)+' 局 · 救出去 '+(mm.wins||0)+' 次</div>';
+    b4.onclick=()=>{ G={phase:'meta'}; render(); };
+    ch.appendChild(b4);
   }
   Object.keys(SCENARIOS).forEach(id=>{
     const S=SCENARIOS[id];
@@ -5319,7 +6019,7 @@ function renderMapPanel(){
     const ok=canWork(m);
     const b=el('button','choice'+(sel?' primary':''));
     b.disabled=!ok;
-    b.innerHTML='<div class="ct">'+(sel?'● ':'○ ')+m.name+'　<span class="tagline">'+m.role+' · '+m.skill+'</span></div>'+
+    b.innerHTML='<div class="ct">'+(sel?'● ':'○ ')+m.name+'　<span class="tagline">'+m.skill+'</span></div>'+
                 '<div class="ch">'+(ok ? statusOf(m)+' · 理智 '+Math.round(m.sanity) : '出不了门：'+blockText(m))+'</div>';
     if(ok) b.onclick=()=>togglePick(m.id);
     mm.appendChild(b);
@@ -5393,10 +6093,84 @@ const CARRY_FX = {
   lighter:    { food:1 },
   candle:     { water:1 },
   purifier:   { water:2 },
+  gun:        { risk:-0.22, breakP:0.18, note:'枪一露出来，对面就退了' },
+  ammo:       { risk:-0.04 },
+  cards:      { risk:-0.02, gamble:{ p:0.40, food:4, water:3, note:'他们在外面坐下来打了几把，赢回来一点吃的' } },
   boltable:   { risk:-0.05 },
 };
 
+function idsHas(arr,id){ return arr.indexOf(id)>=0; }
+
 function carryFx(id){ return id ? (CARRY_FX[id]||null) : null; }
+
+
+/* 每件东西的用途：写得含糊一点，别把数值摊开 */
+const ITEM_USE = {
+  water:'一天一份，人不喝水三天就干。',
+  canned:'一天一份。饿着能撑几天，但撑不了太久。',
+  medkit:'急救：能把一个人从病里拉回来，也顶得上一回重伤。',
+  pills:'抗生素：压住一个人的烧。',
+  firstaid:'急救包：带出去，受了伤能就地处理。',
+  bandage:'绷带：小伤先扎住，别让它化脓。',
+  salve:'药膏：伤口化脓的时候涂。',
+  tourniquet:'止血带：大出血的时候能保一条命。',
+  iodine:'碘伏：处理伤口，防感染。',
+  vitamin:'维生素：吃着，身体恢复得快一点。',
+  gun:'猎枪：有人撬门的时候，它比什么都好使。前提是有子弹。',
+  ammo:'子弹：给枪用的。没有枪，它就是一小盒铁。',
+  mask:'防毒面具：核战的降尘靠它；出门戴着，回来少生病。',
+  goggles:'护目镜：挡灰，也挡一下飞溅。',
+  gloves:'手套：手上少沾东西。',
+  raincoat:'雨衣：水边出去不湿身，回来少生病。',
+  coat:'厚外套：极寒出门必须穿。',
+  blanket:'被子：屋子冷的时候能压住一点温度。',
+  wood:'柴：极寒的炉子靠它烧。',
+  kerosene:'煤油：白毛风那一夜全靠它。',
+  stove:'炉子：有火，屋子才暖。',
+  matches:'火柴：点炉子、点蜡烛都得有它。',
+  lighter:'打火机：点火。冻住的水管也靠它。',
+  candle:'蜡烛：停电的时候有光，心里稳一点。',
+  flashlight:'手电：停电、进黑屋子都靠它。',
+  radio:'收音机：听得到救援的坐标，也能压住情绪。',
+  battery:'电池：收音机和手电的命。',
+  walkie:'对讲机：在外面也能喊到人。',
+  map:'地图：少走冤枉路，救援也快一条线索。',
+  telescope:'望远镜：远处先看清，再决定去哪。',
+  axe:'斧头：能劈开进不去的门，也能当武器。',
+  crowbar:'撬棍：撬柜子、撬门。',
+  shovel:'铁锹：挖开塌方，也能挡一下。',
+  bat:'球棍：防身，敢往巷子里走。',
+  bolt:'门栓：把门顶死。',
+  extinguisher:'灭火器：火和人都能挡。',
+  sandbag:'沙袋：洪水堵门。',
+  board:'木板：堵水、补窗。',
+  raft:'橡皮艇：水涨上来的时候能出去。',
+  lifevest:'救生衣：有人落水时用得上。',
+  tarp:'防水布：接水、挡雨、裹东西。',
+  rope:'绳子：绑东西、拉人。',
+  tape:'胶带：补门缝、修东西。',
+  purifier:'净水片：把脏水变成能喝的。',
+  seeds:'种子：楼下的地能种出吃的。',
+  salt:'盐：出汗多的时候补一点，腿不抽筋。',
+  electrolyte:'电解质：中暑的人喝这个能缓过来。',
+  meds:'藿香正气水：中暑的时候用。',
+  towel:'湿毛巾：热峰那一夜全靠它。',
+  fan:'蒲扇：没电也得扇。',
+  shade:'遮阳布：挂上能挡半天太阳。',
+  ice:'冰块：屋里降温用。',
+  thermo:'温度计：早点发现谁在发烧。',
+  sanitizer:'消毒液：消毒，也能对付虫害。',
+  padlock:'挂锁：有人撬门时挡一次。',
+  glasses:'备用眼镜：没有它，什么都看不清。',
+  photo:'相册：Dolores 看这本，能撑住。',
+  book:'旧书：能看，也能压住一个人的情绪。',
+  harmonica:'口琴：Ted 吹两句，屋里安静一点。',
+  bear:'旧玩偶：Mary Jane 抱着它才肯说话。',
+  cards:'扑克牌：带出去打一把，说不定能换回点东西。',
+  cigarette:'烟：跟人搭话用，也能压一压惊。',
+  beer:'啤酒：喝了能忘一会儿。',
+  wine:'白酒：暖身子，也能消毒。',
+};
 
 /* 给玩家看的只有这一句含糊的话——数值一律不写出来，让他自己试 */
 const CARRY_FLAVOR = {
@@ -5426,6 +6200,7 @@ const CARRY_FLAVOR = {
   purifier:'水不干净的时候，它能帮上忙。',
   seeds:'能不能长出来，得看地方。',
   vitamin:'吃了心里踏实点。',
+  cards:'一副牌。停下来的时候，总有人愿意坐下来打一把。',
 };
 
 function carryFlavor(id){
@@ -5459,6 +6234,24 @@ function blockText(m){
   return '';
 }
 
+/* 当前目标：让玩家随时知道下一步该干嘛 */
+function goalLine(){
+  if(G.over) return '';
+  if(G.rescueDays!=null) return '救援还有 '+Math.max(0,G.rescueDays)+' 天。撑住。';
+  const q=G.quest||0;
+  if(q===1) return '电台那头有人在等，去应答。';
+  if(q===2) return '他们在问坐标：地图、手电，或者凭记忆给他们说清楚。';
+  if(q===3) return '他们要清一条路，斧头、撬棍、铁锹都行；空手也能搬。';
+  if(q===4) return '她问起营地的孩子——书、扑克牌、玩偶，或者分点口粮。';
+  if(PHas('radio')){
+    if(G.rescue<1) return '有收音机了，每天听一次，先听出点东西来。';
+    if(G.day<5) return '广播里听到点东西了，等一个能应答的时候。';
+    return '守在收音机边上，等他们再呼叫。';
+  }
+  if(G.rescue>=2) return '线索够多了，差一台能说话的收音机。';
+  return '先弄到一台收音机——没有它，外面不会知道这儿还有人。';
+}
+
 function renderShelter(main){
   const card=el('div','card');
 
@@ -5470,6 +6263,16 @@ function renderShelter(main){
   else if(G.water<=3) flavor='水快见底了。';
   else if(G.rescue>=2) flavor='广播里的那个坐标，你已经背下来了。';
   card.appendChild(el('p','scene-flavor',flavor));
+  // 现在该干什么：一句话，不打断
+  const goal = goalLine();
+  if(goal) card.appendChild(el('p','scene-flavor','<span style="color:#e0a94b">◆ </span>'+goal));
+  if((G.diaryLog||[]).length){
+    const lb=el('button','qbtn','翻日记本（'+G.diaryLog.length+' 天）');
+    lb.onclick=()=>{ G.logOpen=true; render(); };
+    lb.style.marginTop='6px';
+    card.appendChild(lb);
+  }
+
   if(G.weather){
     const W=G.weather;
     const extra = W.out<=0 ? ' — 今天出不去'
@@ -5487,12 +6290,20 @@ function renderShelter(main){
     return;
   }
 
+  // 口粮还没分、又先关掉了：给个入口
+  if(G.alloc && !G.alloc.done && G.allocHidden){
+    const b=el('button','choice primary');
+    b.innerHTML='<div class="ct">今天还没分口粮</div><div class="ch">点这里回来分配 · 不分就直接行动＝全家饿一天</div>';
+    b.onclick=()=>{ G.allocHidden=false; render(); };
+    main.appendChild(b);
+  }
+
   // 日常行动
   if(!G.actionUsed){
     const ch=el('div','choices');
     const ACTKEY={ actRest:'rest', actRadio:'radio', actFort:'fort', actFarm:'farm',
                    actNothing:'nothing', runExtra:'extra', actClaim:'claim', openMap:'expedition',
-                   actUpgrade:'upgrade', actCards:'cards' };
+                   actUpgrade:'upgrade' };
     const mk=(title,hint,fn,cls,disabled)=>{
       const b=el('button','choice'+(cls||''));
       b.disabled=!!disabled;
@@ -5503,33 +6314,34 @@ function renderShelter(main){
       };
       ch.appendChild(b);
     };
-    const homes=homeMembers().filter(canWork).length;
+    const atHome=homeMembers();
+    const homes=atHome.filter(canWork).length;
     const mats=['tape','rope','tarp','crowbar'].filter(id=>PHas(id));
     const W=G.weather;
     const noOut=!!(W && W.out<=0);
+    const blocked = atHome.filter(m=>!canWork(m)).map(m=>m.name+'（'+blockText(m)+'）').join('、');
+    // 家里至少留一个人；只要还有一个人能出门就能派（以前要求两个能干活的，人一病一累就全线锁死）
+    const canSend = atHome.length>=2 && homes>=1;
     const outHint = G.exp ? '已经有人在外面了，等他回来'
-      : (homes<2 ? '得留一个人守着门'
+      : (!canSend ? (homes===0 ? '没人能出门：'+(blocked||'都动不了') : '家里得留一个人')
       : (noOut ? '今天外面'+W.name+'，出不去'
-      : (W && W.out<1 ? '今天外面'+W.name+'，出去多半要吃亏' : '去一个地方，几天回来不定')));
-    mk('派人出去找东西', outHint, openMap,'primary', homes<2 || !!G.exp || noOut);
-    mk('原地休息','恢复健康和理智',actRest);
-    if(G.shelterLv<3){
-      const own=matsOwned();
-      mk('扩建避难所','两件建材 + 2 份口粮，升一级（现在 '+G.shelterLv+' 级）',actUpgrade,null,own.length<2);
-    }
-    if(PHas('cards')) mk('拿扑克牌去换东西','打几把，换回来一些物资',actCards);
-    if(!G.flags.claimed) mk('去登记领物资','每局只有一次，领回来的不多',actClaim);
-    mk(PHas('radio')?'听收音机':'听收音机','或许能听到救援的消息',actRadio,null,!PHas('radio'));
+      : (W && W.out<1 ? '今天外面'+W.name+'，出去多半要吃亏'
+      : (homes===1 ? '只剩一个人能动，他回来会更累' : '去一个地方，几天回来不定'))));
+    mk('派人出去找东西', outHint, openMap,'primary', !canSend || !!G.exp || noOut);
+
+    if(PHas('radio')) mk('听收音机','或许能听到救援的消息',actRadio);
     if(SC.act){
       const A=SC.act;
       const can=!A.ok || A.ok();
       mk(A.label, A.hint, runExtra, null, !can);
     }
-    mk('加固避难所',
-       mats.length ? '一件材料 + 1 份口粮，抵御撬门和震动' : '需要胶带 / 绳子 / 防水布 / 撬棍',
-       actFort, null, mats.length===0);
     if(PHas('seeds')) mk('在楼下种点东西','2 份水 + 1 份口粮，六天后收获 10 份食物',actFarm,null,G.water<2||G.farm>0);
-    mk('什么都不做，熬过去','省点力气',actNothing);
+    mk('什么都不做，熬过今天','这一天就这么过去，明天再说', ()=>{
+      if(G.actionUsed || G.pending || G.over) return;
+      G.actionUsed=true; if(G.today) G.today.action='nothing'; endOfDay();
+    });
+
+    if(G.pests>0) mk('打扫'+(curThreat().name?'：'+curThreat().clear:''), '把'+curThreat().name+'压下去，不然会出更大的事', actClean);
     main.appendChild(ch);
   } else {
     const c=el('div','card');
@@ -5612,7 +6424,9 @@ const MUSIC = {
 
   init(){
     if(this.ctx) return true;
-    const AC = window.AudioContext || window.webkitAudioContext;
+    document.addEventListener('click', ev=>{ try{ MUSIC.clickTick(ev.target && (ev.target.textContent||ev.target.className)); }catch(e){} }, true);
+
+const AC = window.AudioContext || window.webkitAudioContext;
     if(!AC) return false;
     this.ctx = new AC();
 
@@ -5629,7 +6443,7 @@ const MUSIC = {
 
     // 低频嗡鸣：两层，很轻
     const drone = this.ctx.createGain();
-    drone.gain.value = 0.020;
+    drone.gain.value = 0.045;
     drone.connect(this.master);
     [55, 55.3].forEach((f,i)=>{
       const o=this.ctx.createOscillator();
@@ -5639,6 +6453,20 @@ const MUSIC = {
       o.connect(g); g.connect(drone); o.start();
     });
     return true;
+  },
+
+  clickTick(text){
+    if(!this.ctx || !this.on) return;
+    const s=String(text||'').slice(0,12);
+    let h=0; for(let i=0;i<s.length;i++) h=(h*31 + s.charCodeAt(i)) % 997;
+    const f = 380 + (h % 520);
+    const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+    o.type='square'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.06, this.ctx.currentTime+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime+0.075);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(); o.stop(this.ctx.currentTime+0.09);
   },
 
   note(freq, t, dur, vol){
@@ -5725,35 +6553,35 @@ function composeDiary(){
   const out = [];
 
   // 开头
-  const opens = ['第 '+G.day+' 天。', '第 '+G.day+' 天，还活着。',
-    '第 '+G.day+' 天。外面'+(G.weather?G.weather.name:'没什么动静')+'。'];
+  const opens = ['第 '+G.day+' 天。', '第 '+G.day+' 天，我们还在。',
+    '第 '+G.day+' 天。今天'+(G.weather?G.weather.name:'外面没什么动静')+'。'];
   out.push(opens[Math.floor(Math.random()*opens.length)]);
 
   // 今天做了什么
   const A = {
-    expedition:'我让他们去了{place}。',
-    rest:'今天什么都没干，所有人都睡了很久。',
-    radio:'我把收音机调到那个频率，听了很久。',
-    fort:'我把门和窗又检查了一遍，该补的地方补上了。',
-    farm:'我在楼下撒了点种子，浇了水。',
-    extra:'今天主要是在对付这间屋子本身。',
-    upgrade:'今天把家又扩出了一块地方，人多了一条能转身的缝。',
-    cards:'晚上打了会儿牌，输赢都在桌上。',
-    claim:'我去排队领了一小包东西，来回走了一整天。',
-    nothing:'今天我什么都没做。坐着，听外面的声音。',
-    skip:'今天不知道怎么就过去了。'
+    expedition:'让人去{place}看了看，走的时候天还没亮。',
+    rest:'今天基本没出门，就在屋里耗着。睡得昏天黑地，醒来还以为过了两天。',
+    radio:'我把收音机拧到那个频率，听了很久。有时候能听出人声，有时候只有杂音——这玩意儿全看运气。',
+    fort:'有人又把门窗检查了一遍。现在每天都要推两下，不推不放心。',
+    farm:'楼下撒了点种子，浇了水。能不能长出来，天知道。',
+    extra:'今天主要是在跟这间屋子较劲。它塌一块，我们补一块。',
+    upgrade:'今天把地方扩出来一块。不大，但总算能转过身了。',
+    cards:'晚上打了会儿牌。Dolores 赢了，她说她没赢，是我们太笨。',
+    claim:'我去排队领东西，来回走了一整天，脚底板疼。',
+    nothing:'今天我什么都没做。就坐在那儿，听楼上的水滴声。',
+    skip:'今天不知道怎么过去的。天亮了，然后天黑了。'
   };
   if(t.action && A[t.action]) out.push(A[t.action].replace('{place}', t.place||'外面'));
 
   // 发生了什么
-  if(t.event) out.push('后来出了件事——'+t.event+'。');
+  if(t.event) out.push('后来出了点事：'+t.event+'。这种事现在一天能来两回，我们都不太当回事了。');
   if(t.deaths && t.deaths.length){
-    out.push(t.deaths.join('、')+'没能撑住。我们把被子往上拉了拉。');
+    out.push(t.deaths.join('、')+'没撑住。我们把人裹起来，抬到最里间。谁都没说该说什么。');
   }
-  if(t.walks && t.walks.length) out.push(t.walks.join('、')+'摔门出去了，到晚上门也没开。');
-  if(t.returned && t.returned.length) out.push(t.returned.join('、')+'回来了，站在门口，没先进来。');
+  if(t.walks && t.walks.length) out.push(t.walks.join('、')+'摔门出去了。门响得整栋楼都能听见，到晚上也没开。');
+  if(t.returned && t.returned.length) out.push(t.returned.join('、')+'回来了。站在门口，冻得说不出话，先灌了半壶水。');
   if(t.loot){
-    out.push('他们带回来 '+t.loot.food+' 份吃的、'+t.loot.water+' 份水'+
+    out.push('带回来 '+t.loot.food+' 份吃的、'+t.loot.water+' 份水'+
       (t.loot.items && t.loot.items.length ? ('，还有'+t.loot.items.join('、')) : '')+'。');
   }
 
@@ -5761,7 +6589,7 @@ function composeDiary(){
   if(t.uses && t.uses.length){
     const names=[];
     t.uses.forEach(id=>{ const n=(ITEMS[id]&&ITEMS[id].name)||'东西'; if(names.indexOf(n)<0) names.push(n); });
-    out.push('今天动用了'+names.join('、')+'。');
+    out.push('今天用掉了'+names.join('、')+'。东西越来越少，每用一样我都记得。');
   }
 
   // 家里人的话：越是不好的人，越容易被写进来；同一个状态只写一个人，免得重复
@@ -5802,7 +6630,33 @@ function composeDiary(){
   ];
   out.push(ends[Math.floor(Math.random()*ends.length)]);
 
-  return out.join('');
+    const sl0=statusLine(); if(sl0) out.push(sl0);
+  const q0=diaryQuestion(); if(q0) out.push(q0);
+return out.join('\n');
+}
+
+/* 日记本：把这一局写过的都翻出来 */
+function paperLog(){
+  const wrap=el('div','paper-wrap');
+  const p=el('div','paper');
+  p.appendChild(el('div','tape'));
+  p.appendChild(el('div','ph','日记本'));
+  const box=el('div','');
+  box.style.overflow='visible';
+  const list=(G.diaryLog||[]).slice().reverse();
+  if(!list.length) box.appendChild(el('div','ptext','还没写。'));
+  list.forEach(d=>{
+    box.appendChild(el('div','psub','第 '+d.day+' 天'));
+    if(d.am) box.appendChild(el('div','ptext',d.am));
+    if(d.pm) box.appendChild(el('div','ptext',d.pm));
+  });
+  p.appendChild(box);
+  const foot=el('div','pfoot');
+  const go=el('button','pgo','合上');
+  go.onclick=()=>{ G.logOpen=false; render(); };
+  foot.appendChild(go); p.appendChild(foot);
+  wrap.appendChild(p);
+  return wrap;
 }
 
 function paperDiary(){
