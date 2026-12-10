@@ -714,7 +714,7 @@ const NUKE_EVENTS = [
   text:'应急灯闪了两下，灭了。黑暗是有重量的，它压在眼睛上。',
   options:[
     { label:'打开手电筒', hint:'需要：手电筒', ok:()=>PHas('flashlight'),
-      eff(){ PAll(m=>PMood(m,6)); return '一束光打在墙上。四个人的影子挤在一起，看起来比实际的人多。'; } },
+      eff(){ PAll(m=>PMood(m,6)); return '一束光打在墙上。__P__的影子挤在一起，看起来比实际的人多。'; } },
     { label:'摸黑坐着，等眼睛适应',
       eff(){ PAll(m=>PMood(m,-9)); return '你听见有人在很小声地哭，但不敢问是谁。'; } },
   ]
@@ -969,7 +969,7 @@ const TRAP_EVENTS = [
   options:[
     { label:'刮开看看',
       eff(){ if(Math.random()<0.3){ G.food+=3; G.water+=3; PAll(m=>PMood(m,6));
-          return '中了。不多不少，够换几箱东西。四个人围着那张纸看了半天，谁都没说话。'; }
+          return '中了。不多不少，够换几箱东西。__P__围着那张纸看了半天，谁都没说话。'; }
         loseDay(); PAll(m=>PMood(m,-4));
         return '谢谢惠顾。你们把那张纸翻来覆去看了好几遍，还是谢谢惠顾。一天就这么过去了。'; } },
     { label:'扔了，这东西没用', eff(){ PAll(m=>PMood(m,-1)); return '你把它扔进垃圾桶。它在桶底待了很多天。'; } },
@@ -1010,7 +1010,7 @@ const TRAP_EVENTS = [
       eff(){ if(Math.random()<0.62){ G.food+=3; PAll(m=>PMood(m,3));
           return '煮出来很淡，但能吃。你们很久没吃过热的东西了。'; }
         PAll(m=>PHurt(m,14)); PAll(m=>{ m.sick=true; });
-        return '半夜开始吐。四个人轮流吐到天亮，吐完就躺在那里动不了。'; } },
+        return '半夜开始吐。__P__轮流吐到天亮，吐完就躺在那里动不了。'; } },
     { label:'不采，野蘑菇不能乱吃', eff(){ return '你绕开那丛蘑菇。它在那里长了很久，后来干了。'; } },
   ]
 },
@@ -1021,7 +1021,7 @@ const TRAP_EVENTS = [
   options:[
     { label:'花一天修修看',
       eff(){ if(Math.random()<0.45){ G.fort+=2; PAll(m=>PMood(m,8));
-          return '真修好了。灯亮起来的那一下，四个人都愣住了。有了电，门禁、照明、收音机都能用。'; }
+          return '真修好了。灯亮起来的那一下，__P__都愣住了。有了电，门禁、照明、收音机都能用。'; }
         loseDay(); PAll(m=>PHurt(m,8));
         return '拆了一整天，最后发现是线圈烧了，修不了。手上全是机油和口子。'; } },
     { label:'拆点零件下来', eff(){ G.inv.tape=(G.inv.tape||0)+1; return '你拆了两截电线出来，还能当绳子用。'; } },
@@ -1210,7 +1210,7 @@ SCENARIOS.nuke = {
   name:'核战',
   title:'核冬天',
   sub:'FALLOUT',
-  tag:'警报响起时，你只有六十秒。',
+  tag:'警报响了，你只有一个背包。',
   brief:'沙皇级的当量，加上后续的辐射尘。城市变成了另一种地形。你们躲进地下，等一个可能永远不来的救援。',
   shelter:'地下室',
   arc:{ item:'mask', title:'降尘', act:'戴上面具，把通风口堵死',
@@ -1255,7 +1255,7 @@ SCENARIOS.nuke = {
      text:'风把灰吹成一堵墙，五米外看不见人。门缝里灌进来的都是土。' },
  ],
 intro:'铁门在你身后合上。门轴的声音很长，像一声叹气。',
-  firstNight:'灯是暗的。但还能亮。四个人挤在不到十平米的水泥盒子里，等着上面安静下来。',
+  firstNight:'灯是暗的。但还能亮。__P__挤在不到十平米的水泥盒子里，等着上面安静下来。',
   goal:'救援队会按区域往下清——前提是你知道他们在哪。',
   win:{ text:'集齐 3 条线索，救援队就会按区清到这里', extra:()=>true,
     line:'无线电那头忽然清楚了：救援队确认了你们的坐标，正在往这栋楼来。' },
@@ -1406,7 +1406,7 @@ SCENARIOS.cold = {
      text:'风把雪吹起来，打在门上像有人在抓。出去三步，就找不回来时的脚印。' },
  ],
 intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。',
-  firstNight:'炉子还没熄。四个人围着它坐，谁也没脱外套。',
+  firstNight:'炉子还没熄。__P__围着它坐，谁也没脱外套。',
   goal:'开春之前，别冻死。',
   win:{ text:'线索齐了，还要把屋里温度撑在 3 以上——他们得先看见烟囱的烟', extra:()=>G.meter>=3,
     line:'雪地车的声音从林子里过来。你们把炉子烧到最旺，烟直直地冒上去。' },
@@ -1436,7 +1436,7 @@ intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。'
       text:'一夜的雪把门堵死了。门缝里透进来的光是白的，说明外面已经堆到了窗台。',
       options:[
         { label:'挖出去', eff(){ PAll(m=>PHurt(m,10)); PAll(m=>PMood(m,6));
-            return '四个人轮着铲了三个钟头，铲出一条到柴棚的路。风灌进来的时候，炉子差点灭了。'; } },
+            return '__P__轮着铲了三个钟头，铲出一条到柴棚的路。风灌进来的时候，炉子差点灭了。'; } },
         { label:'先算了，等雪停', eff(){ addMeter(-1); PAll(m=>PMood(m,-4));
             return '你们把能盖的都盖上了。雪在门外越堆越高，屋子里越来越黑。'; } },
       ] },
@@ -1447,7 +1447,7 @@ intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。'
         { label:'开窗透气', eff(){ addMeter(-2); PAll(m=>PHeal(m,10));
             return '你把窗推开一条缝。冷气灌进来的那一瞬间，所有人都清醒了。'; } },
         { label:'煤味而已，睡吧', eff(){ PAll(m=>PHurt(m,18)); PAll(m=>PMood(m,-8));
-            return '半夜有人爬起来吐了。第二天四个人都头疼得厉害。'; } },
+            return '半夜有人爬起来吐了。第二天__P__都头疼得厉害。'; } },
       ] },
     { id:'c_frost', weight:2, once:true, minDay:4,
       title:'手指发白',
@@ -1561,7 +1561,7 @@ intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。'
       text:'天上一整条绿色的带子，慢慢地流动，像水。',
       options:[
         { label:'叫醒所有人来看', eff(){ PAll(m=>PMood(m,18));
-            return '四个人挤在结成霜的窗户前，谁都没说话。小雨说像糖。小宇说像她不对。他们为这个吵了五分钟。'; } },
+            return '__P__挤在结成霜的窗户前，谁都没说话。小雨说像糖。小宇说像她不对。他们为这个吵了五分钟。'; } },
         { label:'自己看一会儿', eff(){ PMood(mem('dad'),10);
             return '你靠在窗框上看了很久。冷得受不了的时候，才回炉子边去。'; } },
       ] },
@@ -1590,7 +1590,7 @@ intro:'你把门闩上。风在外面推门板，咚咚的，像有人在敲。'
     fadeOne:[
       '雪化的时候，你已经不太记得他们的名字了。',
       '救援队是第二年春天上山的。他们看见木屋里坐着一个人，守着一个早就熄了的炉子。',
-      '你说你们一共四个人。他们问另外三个在哪。你没有回答。'
+      '你说你们一共有几个人，声音越说越小。对方问其他人在哪。你没有回答。'
     ],
     dead:[
       '最后一个也没能撑住。',
@@ -1708,7 +1708,7 @@ SCENARIOS.virus = {
      text:'救护车一趟接一趟。楼下那条街封了，铁皮挡板焊死。' },
  ],
 intro:'你把门反锁，又用胶带把门缝贴了一遍。楼下的大喇叭还在循环播放。',
-  firstNight:'四个人戴着口罩坐在客厅里，谁也不说话，怕说出来的气飘到别人那里。',
+  firstNight:'__P__戴着口罩坐在客厅里，谁也不说话，怕说出来的气飘到别人那里。',
   goal:'等这栋楼解封，或者等有人来接。',
   win:{ text:'线索齐了，还要把污染度压到 2 以下——不能让来接的人进一屋子病', extra:()=>G.meter<=2,
     line:'楼下有人在敲铁皮：消杀队到了，出来做登记。' },
@@ -2010,7 +2010,7 @@ SCENARIOS.zombie = {
      text:'整条街都是它们。那个声音像退潮，一直响到后半夜。' },
  ],
 intro:'卷帘门到底的那一声，比你们想象中响得多。外面安静了两秒，然后有东西走过来。',
-  firstNight:'四个人蹲在货架后面，谁都不敢动。手电是关着的。',
+  firstNight:'__P__蹲在货架后面，谁都不敢动。手电是关着的。',
   goal:'别让它们知道这里有人。',
   win:{ text:'线索齐了，还要把动静压到 2 以下——来接的人不能被围住', extra:()=>G.meter<=2,
     line:'半夜，远光灯扫过卷帘门。是军车。' },
@@ -2313,7 +2313,7 @@ SCENARIOS.flood = {
      text:'水还在涨。一楼已经彻底没了，楼道里全是漂着的东西。' },
  ],
 intro:'水已经从一楼漫上来了。你们把能搬的都搬到了二楼，然后用柜子顶住楼梯口。',
-  firstNight:'四个人坐在床垫上，脚悬着。楼下的水在黑暗里响，一直在响。',
+  firstNight:'__P__坐在床垫上，脚悬着。楼下的水在黑暗里响，一直在响。',
   goal:'等水退，或者等船来。',
   win:{ text:'线索齐了，还要让屋内水位退到 3 以下——船才靠得过来', extra:()=>G.meter<=3,
     line:'水面传来马达声。一条冲锋舟在楼下来回绕。' },
@@ -2369,7 +2369,7 @@ intro:'水已经从一楼漫上来了。你们把能搬的都搬到了二楼，�
       text:'雨停了。云散了一点，能看见天。这是七天来第一次看见天。',
       options:[
         { label:'开窗，让空气进来', eff(){ PAll(m=>PMood(m,10)); addMeter(-1);
-            return '风灌进来，带着泥味。四个人挤在窗口，谁都不想走开。'; } },
+            return '风灌进来，带着泥味。__P__挤在窗口，谁都不想走开。'; } },
         { label:'把能晒的都拿出来晒', eff(){ PAll(m=>PMood(m,6)); PAll(m=>PHeal(m,5));
             return '被子、衣服、书，全部摊在窗台上。太阳很淡，但确实有。'; } },
       ] },
@@ -2397,7 +2397,7 @@ intro:'水已经从一楼漫上来了。你们把能搬的都搬到了二楼，�
         { label:'烧点东西取暖', eff(){ PAll(m=>PHeal(m,8)); G.fort=Math.max(0,G.fort-1); addMeter(-1);
             return '你们拆了楼上的一张椅子，烧了半个钟头。一屋子烟，但总算暖和了一点。'; } },
         { label:'挤在一起睡', eff(){ PAll(m=>PMood(m,3)); PAll(m=>PHurt(m,3));
-            return '四个人挤在一张床垫上，盖着所有能盖的。谁也没睡好。'; } },
+            return '__P__挤在一张床垫上，盖着所有能盖的。谁也没睡好。'; } },
       ] },
     { id:'f_dog', weight:2, once:true, minDay:5,
       title:'水面上有狗',
@@ -2571,7 +2571,7 @@ SCENARIOS.siege = {
      text:'东边一直在响，玻璃跟着震，灰尘从天花板往下掉。' },
  ],
 intro:'铁栅栏从里面锁上。上面传来的声音经过十二米的水泥，变得又闷又远。',
-  firstNight:'四个人挤在值夜室。没有人脱鞋。',
+  firstNight:'__P__挤在值夜室。没有人脱鞋。',
   goal:'等到停火，或者等到一支援军。',
   win:{ text:'线索齐了，还要把暴露度压到 2 以下——接应的人得敢进这条街', extra:()=>G.meter<=2,
     line:'停火的间隙，一辆涂白漆的车停在楼下，车灯闪了三下。' },
@@ -2632,7 +2632,7 @@ intro:'铁栅栏从里面锁上。上面传来的声音经过十二米的水泥�
       text:'收音机里说，三号出口在发配给，一个人一份。要带证件。',
       options:[
         { label:'带着证件去排队', eff(){ G.food+=8; addMeter(2); PAll(m=>PMood(m,-6));
-            return '队伍很长，没人说话。轮到你的时候，发东西的人看了一眼证件，扔过来一包。你们四个人，拿到了三份。'; } },
+            return '队伍很长，没人说话。轮到你的时候，发东西的人看了一眼证件，扔过来一包。你们__P__，拿到了三份。'; } },
         { label:'不去，太危险', eff(){ PAll(m=>PMood(m,-5)); return '你们听着广播里的通知重复了四遍，然后停了。'; } },
       ] },
     { id:'s_drone', weight:2, once:true, minDay:7,
@@ -2838,7 +2838,7 @@ SCENARIOS.heat = {
      text:'四十多度。中午出去不是去找东西，是去送命。' },
  ],
 intro:'你把所有的窗都关死，拉上遮阳布。屋子里立刻暗下来，也凉下来一点。',
-  firstNight:'四个人躺在地上，谁都没穿衣服。夜里比白天好一点，但也只是好一点。',
+  firstNight:'__P__躺在地上，谁都没穿衣服。夜里比白天好一点，但也只是好一点。',
   goal:'熬到降温和下雨。',
   win:{ text:'线索齐了，还要把室温压到 3 以下——白天才出得去人', extra:()=>G.meter<=3,
     line:'一辆水车开进巷子，喇叭在喊：还有人吗。' },
@@ -2917,7 +2917,7 @@ intro:'你把所有的窗都关死，拉上遮阳布。屋子里立刻暗下来�
       text:'整栋楼一点光都没有。连远处的高架也没有灯了。',
       options:[
         { label:'点一根蜡烛', eff(){ PAll(m=>PMood(m,8)); addMeter(1);
-            return '蜡烛的光很小，但四个人的影子都在墙上。小雨数了好几遍。'; } },
+            return '蜡烛的光很小，但__P__的影子都在墙上。小雨数了好几遍。'; } },
         { label:'摸黑躺着，省根蜡烛', eff(){ PAll(m=>PMood(m,-6)); return '黑暗里什么都看不见，反而听得更清楚。'; } },
       ] },
     { id:'h_water_tank', weight:2, once:true, minDay:5,
@@ -3008,7 +3008,7 @@ const NEED_EVENTS = [
   },
   options:[
     { label:'打开手电', eff(){ PAll(m=>PMood(m,6));
-        return '一束光打在墙上。四个人的影子挤在一起，看起来比实际的人数多。'; } },
+        return '一束光打在墙上。__P__的影子挤在一起，看起来比实际的人数多。'; } },
   ]
 },
 {
@@ -3348,6 +3348,15 @@ const PHurt=(m,n)=>{ if(!m||!m.alive) return; m.health=clamp(m.health-n); };
 const PHeal=(m,n)=>{ if(!m||!m.alive) return; m.health=clamp(m.health+n); };
 const PMood=(m,n)=>{ if(!m||!m.alive) return; m.sanity=clamp(m.sanity+n); };
 
+/* 当前还剩几个人：日记和台词里不写死"四个人" */
+function peopleWord(){
+  const n = aliveMembers().length;
+  return ['没有人','一个人','两个人','三个人','四个人'][Math.min(4, Math.max(0,n))] || '这几个人';
+}
+function resolveText(s){
+  return String(s==null?'':s).replace(/__P__/g, peopleWord());
+}
+
 function hasFun(){
   return (FUN_LIST || []).some(id=>PHas(id));
 }
@@ -3463,6 +3472,7 @@ function chatWeight(m){
 }
 
 function say(text,cls){
+  text=resolveText(text);
   G.log.push({text,cls:cls||''});
   if(G.log.length>400) G.log.shift();
 }
@@ -3485,7 +3495,7 @@ function newGame(scenarioId, shelterId, diffId){
     shelter: sh,
     diff: df,
     phase:'scavenge',
-    time:60,
+    time:0,
     roomIdx:-1,
     rooms:ROOMS.map(r=>{
       const pool=r.pool.slice();
@@ -3534,22 +3544,20 @@ function newGame(scenarioId, shelterId, diffId){
 function enterRoom(i){
   if(G.over || G.phase!=='scavenge') return;
   if(i===G.roomIdx) return;
-  if(G.time<3){ say('来不及跑到另一个房间了。','warn'); render(); return; }
-  G.roomIdx=i; G.time-=3;
+  G.roomIdx=i;
   if(G.grab) Object.keys(G.grab).forEach(k=>{ if(G.grab[k]) G.crew[k]=i; });   // 带上的人跟着走
   const r=G.rooms[i];
-  say('你冲进'+r.name+'。'+r.flavor,'scene');
-  if(G.time<=0) finishScavenge(); else render();
+  say('你推门进了'+r.name+'。'+r.flavor,'scene');
+  render();
 }
 
 function callCrew(id){
   if(G.phase!=='scavenge' || G.crew[id]===G.roomIdx) return;
   if(G.grab[id]) return;
-  if(G.time<2){ say('来不及喊了。','warn'); render(); return; }
   if(PERSON_SLOTS>packLeft()){ say('背包里腾不出格子了，带不上人。先放下点东西。','warn'); render(); return; }
-  G.time-=2; G.crew[id]=G.roomIdx; G.grab[id]=true;
+  G.crew[id]=G.roomIdx; G.grab[id]=true;
   say('你喊了一声，'+mem(id).name+'跑过来了。他把手搭在你肩上，跟你走。','ok');
-  if(G.time<=0) finishScavenge(); else render();
+  render();
 }
 
 function helpersHere(){
@@ -3563,12 +3571,10 @@ function takeItem(id){
   if(!r || r.pool.indexOf(id)<0 || r.taken.indexOf(id)>=0) return;
   const it=ITEMS[id];
   if(slotsOf(id)>packLeft()){ say('背包塞不下了。'+it.name+'要 '+slotsOf(id)+' 格，先放下点别的。','warn'); render(); return; }
-  if(G.time<it.time){ say('来不及了。','warn'); render(); return; }
-  G.time-=it.time;
   r.taken.push(id);
   G.carry.push(id);
   say('你抓起'+it.name+'，塞进背包。','ok');
-  if(G.time<=0){ finishScavenge(); } else { render(); }
+  render();
 }
 
 /* 放下一件已经拿的东西，腾出格子（时间不退） */
@@ -3603,7 +3609,6 @@ function finishScavenge(){
   ['mom','son','girl'].forEach(id=>{ const m=mem(id); if(m && !G.grab[id]){ m.alive=false; lost.push(m.name); } });
   if(G.flags) G.flags.left=lost;
   say(SC.intro,'scene');
-  say('外面还有三十秒。','dim');
   say('你数了数带下来的东西：一共 '+G.carry.length+' 件，背包 '+packUsed()+'/'+G.pack+' 格。角落还堆着之前存的 '+BAL.startFood+' 份食物、'+BAL.startWater+' 份水。','text');
   const alive0=aliveMembers().length;
   say('合计食物 '+G.food+' 份，水 '+G.water+' 份。'+alive0+' 个人，一天要吃 '+(alive0*2)+' 份。','dim');
@@ -4044,20 +4049,75 @@ function armEvent(ev){
 
 /* ---------- 争吵：一家人关在一个盒子里，迟早会吵 ---------- */
 const QUARREL_TOPICS = [
-  { id:'ration', w:3, ok:()=>G.food<=5||G.water<=5,
-    text:(a,b)=>a.name+'把罐头倒出来数了第三遍，说少了一份。'+b.name+'说昨天夜里看见有人起来喝水。两个人都不看对方。' },
-  { id:'who', w:2, ok:()=>!G.exp,
-    text:(a,b)=>a.name+'说总得有人出去，不能一直这么躲着。'+b.name+'说出去的人要是回不来，家里就更少一个。这句话说完，屋里没人接。' },
-  { id:'lazy', w:3, ok:()=>true,
-    text:(a,b)=>a.name+'说'+b.name+'这两天什么都没干，还占着一份口粮。'+b.name+'说你以为我想这样。' },
-  { id:'thing', w:2, ok:()=>Object.keys(G.inv).length>0,
-    text:(a,b)=>a.name+'问那件东西怎么不见了。'+b.name+'说自己收起来了，不想让人碰。' },
-  { id:'child', w:2, ok:()=>mem('girl') && mem('girl').alive,
-    text:(a,b)=>b.name+'说孩子已经三天没怎么说过话了。'+a.name+'说那你说怎么办。两个人都不说话了。' },
-  { id:'door', w:3, ok:()=>true,
-    text:(a,b)=>a.name+'说昨天谁把门开了那么久。'+b.name+'说你在怀疑我。' },
-  { id:'sleep', w:2, ok:()=>true,
-    text:(a,b)=>b.name+'半夜一直在翻身，'+a.name+'说你睡不着就出去坐。'+b.name+'说行啊，我出去。' },
+  { id:'ration', w:3, title:'为吃的', ok:()=>G.food<=5||G.water<=5,
+    text:(a,b)=>[
+      a.name+'把最后一个罐头放在桌上，用勺子敲了两下："三天了，每天都是这个数。"',
+      b.name+'没抬头："东西就这么多。"',
+      a.name+'："我不是在说东西少。我是在说，有人半夜起来吃过。"',
+      b.name+'把手里的东西放下了："你把话说清楚。"',
+      a.name+'："我说得还不够清楚吗。"',
+      b.name+'："那你别吃。"',
+    ].join('\n') },
+
+  { id:'who', w:2, title:'该谁出去', ok:()=>!G.exp,
+    text:(a,b)=>[
+      a.name+'把外套从钩子上取下来，又挂回去："不能再等了，明天我出去。"',
+      b.name+'："上次出去的人回来是什么样子，你忘了。"',
+      a.name+'："不出去，就在这儿等着饿死。"',
+      b.name+'："出去也一样。还不一定回得来。"',
+      a.name+'："那你说，怎么办。"',
+      b.name+'没说话。过了很久才说："我不知道。"',
+    ].join('\n') },
+
+  { id:'lazy', w:3, title:'谁没干活',
+    text:(a,b)=>[
+      a.name+'把水桶往地上一放："今天又是我一个人搬的。"',
+      b.name+'："我腿疼。"',
+      a.name+'："昨天你说的是头疼。"',
+      b.name+'："都疼。"',
+      a.name+'："……行。"',
+      b.name+'："你这声行是什么意思。"',
+    ].join('\n') },
+
+  { id:'thing', w:2, title:'东西不见了', ok:()=>Object.keys(G.inv).length>0,
+    text:(a,b)=>[
+      a.name+'在角落里翻了半天："放这儿的那个东西呢。"',
+      b.name+'："我收起来了。"',
+      a.name+'："你收它干什么。"',
+      b.name+'："就剩这一件了。我不想看着它被随便用掉。"',
+      a.name+'："我也没说要怎么用它。"',
+      b.name+'："你也没说不。"',
+    ].join('\n') },
+
+  { id:'child', w:2, title:'孩子不说话',
+    ok:(a,b)=>mem('girl') && mem('girl').alive && a.id!=='girl' && b.id!=='girl',
+    text:(a,b)=>[
+      b.name+'压着声音："她今天一句话都没说。"',
+      a.name+'："小孩嘛，过两天就好了。"',
+      b.name+'："已经三天了。"',
+      a.name+'："……那你说怎么办。"',
+      b.name+'："我不知道。你是她爸。"',
+      a.name+'："我也不是。"',
+    ].join('\n') },
+
+  { id:'door', w:3, title:'门开了太久',
+    text:(a,b)=>[
+      a.name+'："昨天门开着有五分钟。"',
+      b.name+'："我出去倒水。"',
+      a.name+'："倒水要开着门？"',
+      b.name+'："那你去倒。"',
+      a.name+'："我不是这个意思。"',
+      b.name+'："你就是这个意思。"',
+    ].join('\n') },
+
+  { id:'sleep', w:2, title:'睡不着',
+    text:(a,b)=>[
+      b.name+'："你翻了一整夜。"',
+      a.name+'："我没睡。"',
+      b.name+'："那就出去坐着，别在这儿折腾别人。"',
+      a.name+'："行啊。我出去。"',
+      b.name+'："你出去试试。"',
+    ].join('\n') },
 ];
 
 function quarrelChance(){
@@ -4115,7 +4175,7 @@ function makeQuarrel(){
         else if(Math.random()<0.10 && canWalkOut(b)) s += startWalkout(b);
         return s; } },
   ];
-  return { id:'quarrel_'+T.id, title:'吵起来了', text:T.text(a,b), options:opts };
+  return { id:'quarrel_'+T.id, title:(T.title||'吵起来了'), text:T.text(a,b), options:opts };
 }
 
 /* 离家的人：一天一天数，回来或者不回来 */
@@ -4778,8 +4838,8 @@ function paperEvent(){
   const p=el('div','paper');
   p.appendChild(el('div','tape'));
   p.appendChild(el('div','ph','第 '+G.day+' 天 · 记录'));
-  p.appendChild(el('div','ptitle',ev.title));
-  p.appendChild(el('div','ptext',ev.text));
+  p.appendChild(el('div','ptitle',resolveText(ev.title)));
+  p.appendChild(el('div','ptext',resolveText(ev.text)));
 
   const ch=el('div','pchoices');
   let anyOk=false;
@@ -4816,7 +4876,7 @@ function renderTop(){
   } else if(G.phase==='shelterpick'){
     t.innerHTML=(SC?SC.name+' · ':'')+'选择据点';
   } else if(G.phase==='scavenge'){
-    t.innerHTML=(SC?SC.name:'')+' · 搜刮阶段 · 剩 <b>'+Math.max(0,G.time)+'</b> 秒';
+    t.innerHTML=(SC?SC.name:'')+' · 搜刮 · 背包 <b>'+packUsed()+'</b> / '+G.pack+' 格';
   } else if(G.phase==='shelter'){
     t.innerHTML=(SC?scenIcon(SC.id)+' '+SC.name+' · ':'')+(G.diff?G.diff.name+' · ':'')+'第 <b>'+G.day+'</b> 天';
   } else {
@@ -5130,23 +5190,21 @@ function renderSelect(main){
 function renderScavenge(main){
   const card=el('div','card');
 
-  // 时间条
+  // 背包条
   const tw=el('div','timewrap');
-  const tr=el('div','timerow', '<span>剩余时间</span><b>'+Math.max(0,G.time)+' 秒</b>');
-  tw.appendChild(tr);
-  const bar=el('div','timebar'+(G.time<=15?' danger':''));
-  const fill=el('i');
-  fill.style.width=Math.max(0,Math.min(100,G.time/60*100))+'%';
-  bar.appendChild(fill);
-  tw.appendChild(bar);
   const pr=el('div','timerow','<span>背包</span><b>'+packUsed()+' / '+G.pack+' 格</b>');
   tw.appendChild(pr);
+  const bar=el('div','timebar'+(packLeft()<=0?' danger':''));
+  const fill=el('i');
+  fill.style.width=Math.max(0,Math.min(100,packUsed()/(G.pack||1)*100))+'%';
+  bar.appendChild(fill);
+  tw.appendChild(bar);
   card.appendChild(tw);
 
   // 当前房间
   if(G.roomIdx<0){
     card.appendChild(el('p','scene-title','你站在楼梯口'));
-    card.appendChild(el('p','scene-flavor','六十秒。五个房间。你抱得动的东西，就是接下来十八天的全部家当。'));
+    card.appendChild(el('p','scene-flavor','五个房间。你只有一个背包——装得下多少，接下来就是多少。'));
   } else {
     const r=G.rooms[G.roomIdx];
     card.appendChild(el('p','scene-title',r.name));
@@ -5158,21 +5216,19 @@ function renderScavenge(main){
       const it=ITEMS[id];
       const taken=r.taken.indexOf(id)>=0;
       const slots=slotsOf(id);
-      const cost=Math.max(1, it.time - (help>0?1:0));
       const b=el('button','item');
       if(taken){
         b.innerHTML='<div class="nm"><span>✓ '+itemIcon(id)+' '+it.name+'</span><em>放下 · '+slots+'格</em></div>';
         b.onclick=()=>dropItem(id);
       } else {
-        b.disabled=G.time<cost;
-        b.innerHTML='<div class="nm"><span>'+itemIcon(id)+' '+it.name+'</span><em>'+cost+'s · '+slots+'格</em></div>';
-        if(!b.disabled) b.onclick=()=>takeItem(id);
+        b.innerHTML='<div class="nm"><span>'+itemIcon(id)+' '+it.name+'</span><em>'+slots+' 格</em></div>';
+        b.onclick=()=>takeItem(id);
       }
       grid.appendChild(b);
     });
     card.appendChild(grid);
 
-    if(help>0) card.appendChild(el('p','scene-flavor','有人在帮你递东西，每件快 1 秒。'));
+    if(help>0) card.appendChild(el('p','scene-flavor','家里人站在旁边，帮你把东西递过来。'));
     if(packLeft()<=0) card.appendChild(el('p','scene-flavor','背包满了。点已经拿的东西可以放下，腾出格子。'));
   }
 
@@ -5187,9 +5243,9 @@ function renderScavenge(main){
         const room=G.rooms[G.crew[id]];
         const noRoom=packLeft()<PERSON_SLOTS;
         const b=el('button','choice');
-        b.disabled=G.time<2 || noRoom;
+        b.disabled=noRoom;
         b.innerHTML='<div class="ct">喊 '+mem(id).name+' 过来</div>'+
-                    '<div class="ch">在'+room.name+' · 2 秒 · 占 '+PERSON_SLOTS+' 格'+(noRoom?' · 背包满了':'')+'</div>';
+                    '<div class="ch">在'+room.name+' · 占 '+PERSON_SLOTS+' 格'+(noRoom?' · 背包满了':'')+'</div>';
         b.onclick=()=>callCrew(id);
         ch2.appendChild(b);
       });
@@ -5202,9 +5258,8 @@ function renderScavenge(main){
   G.rooms.forEach((r,i)=>{
     if(i===G.roomIdx) return;
     const b=el('button','choice');
-    b.disabled=G.time<3;
     const crewIn=G.crew?Object.keys(G.crew).filter(k=>!G.grab[k] && G.crew[k]===i).map(k=>mem(k).name).join('、'):'';
-    b.innerHTML='<div class="ct">去'+r.name+'</div><div class="ch">路上要 3 秒'+(crewIn?(' · '+crewIn+'在里面'):'')+'</div>';
+    b.innerHTML='<div class="ct">去'+r.name+'</div><div class="ch">'+(crewIn?(crewIn+'在里面'):'进去看看')+'</div>';
     b.onclick=()=>enterRoom(i);
     ch.appendChild(b);
   });
