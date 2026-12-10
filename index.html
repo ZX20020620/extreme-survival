@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极限生存 — 文字生存游戏</title>
+<style>
+  :root{
+    --bg:#070a08; --panel:#0e1512; --line:#22302a; --txt:#cdd8d1;
+    --dim:#78897f; --amber:#e0a94b; --amber2:#f0c878;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--txt); background:
+      radial-gradient(120% 80% at 50% -10%, #12211a 0%, var(--bg) 60%);
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px}
+
+  header{padding:26px 0 10px; display:flex; justify-content:space-between; align-items:baseline;
+         border-bottom:1px solid var(--line)}
+  .brand{font-size:17px; letter-spacing:.14em; color:var(--amber)}
+  .brand small{display:block; font-size:10px; letter-spacing:.3em; color:var(--dim); margin-top:2px}
+  .tag{font-size:12px; color:var(--dim); letter-spacing:.2em}
+
+  .hero{padding:78px 0 30px; text-align:center}
+  .hero h1{
+    margin:0; font-size:clamp(36px,8vw,60px); letter-spacing:.16em; line-height:1.24;
+    color:var(--amber2); text-shadow:0 0 40px rgba(224,169,75,.25);
+  }
+  .hero .sub{margin-top:16px; color:var(--dim); font-size:13px; letter-spacing:.3em}
+  .cta{margin-top:40px}
+  .btn{
+    cursor:pointer; font:inherit; font-size:16px; letter-spacing:.22em;
+    color:#1a1509; background:linear-gradient(180deg,#f0c878,#d9a441);
+    border:0; border-radius:6px; padding:14px 46px; font-weight:600;
+    box-shadow:0 8px 30px rgba(224,169,75,.22); transition:.16s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 36px rgba(224,169,75,.32)}
+  .meta{margin-top:18px; font-size:12px; color:var(--dim); letter-spacing:.14em}
+
+  section{padding:60px 0 0}
+  h2{font-size:13px; letter-spacing:.34em; color:var(--amber); margin:0 0 22px; font-weight:500}
+
+  .scen{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px}
+  .s{background:linear-gradient(180deg,#121b16,#0e1512); border:1px solid var(--line);
+     border-radius:12px; padding:22px 16px; text-align:center; transition:.16s}
+  .s:hover{border-color:#3c5246}
+  .s .e{font-size:26px; line-height:1}
+  .s .n{font-size:15px; color:var(--amber2); margin-top:10px; letter-spacing:.08em}
+
+  footer{margin-top:80px; padding:24px 0 46px; border-top:1px solid var(--line);
+         color:var(--dim); font-size:12px; text-align:center; letter-spacing:.1em}
+
+  #wxtip{position:fixed; left:0; right:0; top:0; z-index:200; padding:9px 14px;
+    background:#1a1509; border-bottom:1px solid #4a3a18; color:#e0c07a;
+    font-size:12.5px; line-height:1.5; display:flex; justify-content:space-between; gap:10px; align-items:center}
+  #wxtip b{flex:none; color:#f0c878; font-weight:400; cursor:pointer}
+  #play{position:fixed; inset:0; display:none; background:#070a08; z-index:99}
+  #play.on{display:block}
+  #play iframe{width:100%; height:100%; border:0; display:block}
+  #close{position:fixed; top:12px; right:14px; z-index:100; cursor:pointer;
+         background:rgba(10,16,13,.9); color:var(--dim); border:1px solid var(--line);
+         border-radius:20px; padding:6px 16px; font:inherit; font-size:12px; letter-spacing:.12em}
+  #close:hover{color:var(--amber); border-color:#4a3a18}
+
+  @media (max-width:560px){
+    .hero{padding:56px 0 22px}
+    .scen{grid-template-columns:repeat(2,1fr)}
+    .s{padding:18px 10px}
+  }
+</style>
+</head>
+<body>
+
+<div id="wxtip" style="display:none">
+  <span>微信里也能玩，但点右上角 ··· → 在浏览器打开，全屏更顺</span>
+  <b onclick="this.parentNode.style.display='none'">知道了</b>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">极限生存<small>EXTREME SURVIVAL</small></div>
+    <div class="tag">文字生存</div>
+  </header>
+
+  <div class="hero">
+    <h1>极限生存</h1>
+    <div class="sub">一次 60 秒的搜刮 · 等一句真的会来的救援</div>
+    <div class="cta"><button class="btn" onclick="openGame()">开 始 游 戏</button></div>
+    <div class="meta">免安装 · 离线可玩 · 手机也行</div>
+  </div>
+
+  <section>
+    <h2>模式</h2>
+    <div class="scen">
+      <div class="s"><div class="e">☢️</div><div class="n">核战</div></div>
+      <div class="s"><div class="e">❄️</div><div class="n">极寒</div></div>
+      <div class="s"><div class="e">🦠</div><div class="n">病毒</div></div>
+      <div class="s"><div class="e">🧟</div><div class="n">丧尸</div></div>
+      <div class="s"><div class="e">🌊</div><div class="n">洪水</div></div>
+      <div class="s"><div class="e">🪖</div><div class="n">围城</div></div>
+      <div class="s"><div class="e">🌡️</div><div class="n">热浪</div></div>
+    </div>
+  </section>
+
+  <footer>存档保存在浏览器本地</footer>
+</div>
+
+<div id="play">
+  <button id="close" onclick="closeGame()">退出</button>
+  <iframe id="frame" title="极限生存"></iframe>
+</div>
+
+<script>
+function openGame(){
+  var f=document.getElementById('frame');
+  if(!f.getAttribute('src')) f.setAttribute('src','game.html');
+  document.getElementById('play').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeGame(){
+  document.getElementById('play').classList.remove('on');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeGame(); });
+
+// 微信内置浏览器：提示用外部浏览器打开
+if(/MicroMessenger/i.test(navigator.userAgent)){
+  document.getElementById('wxtip').style.display='flex';
+}
+</script>
+</body>
+</html>
+
