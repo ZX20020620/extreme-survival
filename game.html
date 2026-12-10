@@ -3538,7 +3538,7 @@ function newGame(scenarioId, shelterId, diffId){
 }
 
 /* =========================================================
-   4. 第一阶段：60 秒搜刮
+   4. 第一阶段：搜刮（背包格子）
    ========================================================= */
 
 function enterRoom(i){
@@ -4917,7 +4917,7 @@ function renderSide(){
     G.carry.forEach(id=>t.appendChild(el('span','tag',''+ITEMS[id].name)));
     c.appendChild(t);
     c.appendChild(el('div','sh',''));
-    c.appendChild(el('div','rs','<span style="font-size:13px;line-height:1.65;color:#78897f">60 秒之后你就得上路了。<br>拿不下的，就永远留在这里。</span>'));
+    c.appendChild(el('div','rs','<span style="font-size:13px;line-height:1.65;color:#78897f">包里就这么多地方。<br>装不下的，就永远留在这里。</span>'));
     side.appendChild(c);
     return;
   }
