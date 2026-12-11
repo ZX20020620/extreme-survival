@@ -421,8 +421,10 @@
 /* 纸面：一页看满，不要滚动条，也别占满屏 */
 #layer.on{background:rgba(4,7,5,.88)}
 #layer.on .paper-wrap{padding:5vh 14px; align-items:center; justify-content:center; overflow:visible}
-#layer.on .paper{width:min(92vw,760px); min-height:0; max-height:none; margin:0 auto; border-radius:8px;
-  overflow:hidden; background-attachment:scroll}
+#layer.on .paper{width:min(92vw,760px); min-height:0; max-height:88vh; margin:0 auto; border-radius:8px;
+  overflow-y:auto; overscroll-behavior:contain; background-attachment:scroll;
+  padding-bottom:28px}
+#layer.on .paper .pfoot{position:sticky; bottom:0; background:linear-gradient(180deg, rgba(24,28,24,0), rgba(24,28,24,.85) 40%); padding-top:10px}
 #layer.on .paper *{scrollbar-width:none}
 #layer.on .paper *::-webkit-scrollbar{display:none; width:0; height:0}
 #layer.on .paper .dtext,#layer.on .paper .ptext{overflow-wrap:anywhere}
@@ -4245,10 +4247,10 @@ function tickExpedition(){
   const bonus=team.reduce((a,m)=>a+(m.skill==='力气'?3:m.skill==='机灵'?2:m.skill==='手艺'?2:1),0);
 
   const mult=(BAL.lootMult||1)*(SC.lootMult||1)*(((G.diff&&G.diff.mod)||{}).loot||1);
-  food = Math.round((rnd(P.loot.food[0],P.loot.food[1]) + bonus*0.8) * mult);
-  water = Math.round((rnd(P.loot.water[0],P.loot.water[1]) + bonus*0.4) * mult);
+  food = Math.round((rnd(P.loot.food[0],P.loot.food[1]) + bonus*0.8) * mult * rnd(0.75,1.25));
+  water = Math.round((rnd(P.loot.water[0],P.loot.water[1]) + bonus*0.4) * mult * rnd(0.75,1.25));
   // Timmy 跑得快、眼睛尖：他去的那些地方总能多摸出点东西
-  if(idsHas(e.ids,'son')){ food = Math.round(food*1.6); water = Math.round(water*1.6); }
+  if(idsHas(e.ids,'son')){ food = Math.round(food*1.25); water = Math.round(water*1.2); }
 
   // ---- 带出去的那件东西 ----
   const fx = carryFx(e.carry);
@@ -6212,7 +6214,7 @@ function placeDays(pl){
   const sh=G.shelter;
   if(!sh || pl.x==null || sh.x==null) return pl.days || [2,3];
   const d=Math.hypot(pl.x-sh.x, pl.y-sh.y);
-  const base=Math.max(1, Math.min(5, Math.round(d/1.8)));
+  const base=Math.max(2, Math.min(5, Math.round(d/1.8)));
   return [base, base+1];
 }
 
